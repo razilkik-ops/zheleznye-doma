@@ -102,7 +102,7 @@ if (quoteForm) {
 
     const contents = [
       "Железные дома. Черновик заявки на расчёт",
-      "Тип здания: " + type.selectedOptions[0].text,
+      "Тип объекта: " + type.selectedOptions[0].text,
       "Размеры: " + dimensions.value.trim(),
       "Телефон: " + phone.value.trim()
     ].join("\n");

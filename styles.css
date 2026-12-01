@@ -314,9 +314,10 @@ h2 {
   border-radius: clamp(.75rem, 1.6vw, 1.1rem);
   background: linear-gradient(170deg, #f9faff 44%, #edf0f9);
 }
-.category-image img { height: 100%; width: 100%; object-fit: contain; }
+.category-image img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 
 .category-caption { padding: 0 .55rem .68rem; }
+.category-caption h3 { hyphens: auto; overflow-wrap: anywhere; }
 .category-caption h3, .project-card h3 {
   font-size: clamp(1rem, 1.75vw, 1.5rem);
   line-height: 1.13;
@@ -438,10 +439,11 @@ h2 {
   border-radius: var(--radius);
   background: linear-gradient(120deg, #eaf0ff, #edf0ff 57%, #ebe2ff);
 }
-.detail-copy { align-self: center; }
+.detail-copy { align-self: center; min-width: 0; container-type: inline-size; }
+.detail-copy h1 { font-size: clamp(1.5rem, 9.3cqw, 5.3rem); overflow-wrap: anywhere; }
 .detail-copy .button { margin-top: clamp(1.15rem, 2vw, 1.8rem); }
 .detail-visual { min-height: 15rem; display: grid; place-items: center; }
-.detail-visual img { max-height: 26rem; object-fit: contain; }
+.detail-visual img { width: min(100%, 39rem); max-height: 26rem; object-fit: contain; border-radius: var(--panel-radius); }
 .facts-grid, .portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .facts-grid > div, .service-details article, .portfolio-card {
   padding: clamp(1rem, 2.5vw, 2rem);
@@ -500,8 +502,8 @@ h2 {
   .services-image img { aspect-ratio: 1.9; }
   .service-links { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
   .service-links a { font-size: clamp(.84rem, 2.85vw, 1.45rem); padding: .8rem .56rem; justify-content: center; text-align: center; overflow-wrap: anywhere; }
-  .filters { gap: .4rem; }
-  .chip { min-height: 2.25rem; font-size: .88rem; padding-inline: .8rem; }
+  .filters { gap: .4rem; flex-wrap: nowrap; overflow-x: auto; padding: .3rem; margin-inline: -.3rem; scrollbar-width: thin; }
+  .chip { flex: 0 0 auto; min-height: 2.25rem; font-size: .88rem; padding-inline: .8rem; }
   .catalog-home .catalog-grid { grid-auto-columns: calc((100% - var(--gap)) / 2); }
   .catalog-full .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .process-card { padding: .9rem; }
@@ -533,6 +535,10 @@ h2 {
   .project-card img { aspect-ratio: 1.5; }
   .quote-row { grid-template-columns: 1fr; gap: .25rem; }
   .quote-row label { font-size: .9rem; }
+}
+
+@media (max-width: 360px) {
+  .catalog-full .catalog-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9faff">
   <title>Здания из металлоконструкций под ключ | Железные дома</title>
-  <meta name="description" content="Проектирование, поставка и монтаж быстровозводимых зданий. Склады, ангары, цеха, СТО и сельскохозяйственные объекты.">
+  <meta name="description" content="Проектирование, поставка и монтаж быстровозводимых зданий и металлоконструкций. Склады, ангары, магазины, кафе, СТО и фермы.">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="preload" href="./assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
@@ -44,52 +44,110 @@
       </section>
       <section class="catalog-panel catalog-home" aria-labelledby="catalog-heading" data-catalog>
     <div class="section-header">
-      <h2 id="catalog-heading">Каталог зданий</h2>
+      <h2 id="catalog-heading">Каталог зданий и конструкций</h2>
       <a class="text-link" href="./catalog/">Весь каталог</a>
     </div>
-    <div class="filters" role="group" aria-label="Фильтр по типу здания" hidden>
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">Все</button><button class="chip" type="button" data-filter="warehouses" aria-pressed="false">Склады</button><button class="chip" type="button" data-filter="hangars" aria-pressed="false">Ангары</button><button class="chip" type="button" data-filter="workshops" aria-pressed="false">Производство</button><button class="chip" type="button" data-filter="auto-service" aria-pressed="false">СТО</button><button class="chip" type="button" data-filter="agriculture" aria-pressed="false">Агрообъекты</button>
+    <div class="filters" role="group" aria-label="Фильтр по типу объекта" hidden>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">Все</button><button class="chip" type="button" data-filter="warehouses" aria-pressed="false">Склады</button><button class="chip" type="button" data-filter="hangars" aria-pressed="false">Ангары</button><button class="chip" type="button" data-filter="shops" aria-pressed="false">Магазины</button><button class="chip" type="button" data-filter="cafes" aria-pressed="false">Кафе и рестораны</button><button class="chip" type="button" data-filter="workshops" aria-pressed="false">Производство</button><button class="chip" type="button" data-filter="auto-service" aria-pressed="false">СТО</button><button class="chip" type="button" data-filter="garages" aria-pressed="false">Гаражи</button><button class="chip" type="button" data-filter="agriculture" aria-pressed="false">Фермы и агрообъекты</button><button class="chip" type="button" data-filter="grain-storage" aria-pressed="false">Зернохранилища</button><button class="chip" type="button" data-filter="steel-structures" aria-pressed="false">Металлоконструкции</button><button class="chip" type="button" data-filter="sandwich-panels" aria-pressed="false">Сэндвич-панели</button><button class="chip" type="button" data-filter="profiled-sheet" aria-pressed="false">Профлист</button><button class="chip" type="button" data-filter="fabric-structures" aria-pressed="false">Тентовые конструкции</button><button class="chip" type="button" data-filter="canopies" aria-pressed="false">Козырьки и навесы</button>
     </div>
     <p class="sr-only" data-filter-status role="status"></p>
     <div class="catalog-grid" data-catalog-grid tabindex="0" role="region" aria-label="Карточки каталога">
       <article class="category-card" data-category="warehouses">
         <a href="./catalog/warehouses/">
-          <div class="category-image"><img src="./assets/warehouses.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-image"><img src="./assets/catalog-warehouses.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="category-caption">
             <h3>Склады</h3>
-            
           </div>
         </a>
       </article><article class="category-card" data-category="hangars">
         <a href="./catalog/hangars/">
-          <div class="category-image"><img src="./assets/hangars.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-image"><img src="./assets/catalog-hangars.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="category-caption">
             <h3>Ангары</h3>
-            
+          </div>
+        </a>
+      </article><article class="category-card" data-category="shops">
+        <a href="./catalog/shops/">
+          <div class="category-image"><img src="./assets/catalog-shops.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-caption">
+            <h3>Магазины</h3>
+          </div>
+        </a>
+      </article><article class="category-card" data-category="cafes">
+        <a href="./catalog/cafes/">
+          <div class="category-image"><img src="./assets/catalog-cafes.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-caption">
+            <h3>Кафе и рестораны</h3>
           </div>
         </a>
       </article><article class="category-card" data-category="workshops">
         <a href="./catalog/workshops/">
-          <div class="category-image"><img src="./assets/workshops.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-image"><img src="./assets/catalog-workshops.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="category-caption">
             <h3>Цеха</h3>
-            
           </div>
         </a>
       </article><article class="category-card" data-category="auto-service">
         <a href="./catalog/auto-service/">
-          <div class="category-image"><img src="./assets/auto-service.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-image"><img src="./assets/catalog-auto-service.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="category-caption">
             <h3>СТО</h3>
-            
+          </div>
+        </a>
+      </article><article class="category-card" data-category="garages">
+        <a href="./catalog/garages/">
+          <div class="category-image"><img src="./assets/catalog-garages.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-caption">
+            <h3>Гаражи</h3>
           </div>
         </a>
       </article><article class="category-card" data-category="agriculture">
         <a href="./catalog/agriculture/">
-          <div class="category-image"><img src="./assets/agriculture.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-image"><img src="./assets/catalog-agriculture.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="category-caption">
-            <h3>Агрообъекты</h3>
-            
+            <h3>Фермы и агрообъекты</h3>
+          </div>
+        </a>
+      </article><article class="category-card" data-category="grain-storage">
+        <a href="./catalog/grain-storage/">
+          <div class="category-image"><img src="./assets/catalog-grain-storage.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-caption">
+            <h3>Зернохранилища</h3>
+          </div>
+        </a>
+      </article><article class="category-card" data-category="steel-structures">
+        <a href="./catalog/steel-structures/">
+          <div class="category-image"><img src="./assets/catalog-steel-structures.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-caption">
+            <h3>Металлоконструкции</h3>
+          </div>
+        </a>
+      </article><article class="category-card" data-category="sandwich-panels">
+        <a href="./catalog/sandwich-panels/">
+          <div class="category-image"><img src="./assets/catalog-sandwich-panels.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-caption">
+            <h3>Здания из сэндвич-панелей</h3>
+          </div>
+        </a>
+      </article><article class="category-card" data-category="profiled-sheet">
+        <a href="./catalog/profiled-sheet/">
+          <div class="category-image"><img src="./assets/catalog-profiled-sheet.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-caption">
+            <h3>Здания из профлиста</h3>
+          </div>
+        </a>
+      </article><article class="category-card" data-category="fabric-structures">
+        <a href="./catalog/fabric-structures/">
+          <div class="category-image"><img src="./assets/catalog-fabric-structures.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-caption">
+            <h3>Каркасно-тентовые конструкции</h3>
+          </div>
+        </a>
+      </article><article class="category-card" data-category="canopies">
+        <a href="./catalog/canopies/">
+          <div class="category-image"><img src="./assets/catalog-canopies.webp" alt="" loading="lazy" decoding="async"></div>
+          <div class="category-caption">
+            <h3>Козырьки и навесы</h3>
           </div>
         </a>
       </article>
@@ -135,10 +193,10 @@
     <h2 id="quote-title">Рассчитаем стоимость вашего здания</h2>
     <form class="quote-form" method="post" data-quote-form aria-describedby="quote-note">
       <div class="quote-row">
-        <label for="building-type">Тип здания</label>
+        <label for="building-type">Тип объекта</label>
         <select id="building-type" name="type" required>
           <option value="">Выберите тип</option>
-          <option value="warehouses">Склад</option><option value="hangars">Ангар</option><option value="workshops">Производственный цех</option><option value="auto-service">СТО</option><option value="agriculture">Сельскохозяйственное здание</option>
+          <option value="warehouses">Склад</option><option value="hangars">Ангар</option><option value="shops">Магазин</option><option value="cafes">Кафе или ресторан</option><option value="workshops">Производственный цех</option><option value="auto-service">СТО</option><option value="garages">Гараж</option><option value="agriculture">Сельскохозяйственное здание</option><option value="grain-storage">Зернохранилище</option><option value="steel-structures">Металлоконструкция</option><option value="sandwich-panels">Здание из сэндвич-панелей</option><option value="profiled-sheet">Здание из профлиста</option><option value="fabric-structures">Каркасно-тентовая конструкция</option><option value="canopies">Козырёк или навес</option>
           <option value="other">Другое</option>
         </select>
       </div>
