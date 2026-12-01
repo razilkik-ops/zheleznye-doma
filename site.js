@@ -13,9 +13,13 @@ function updateMenu() {
 }
 
 menuButton.addEventListener("click", () => {
-  const open = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", String(!open));
-  nav.classList.toggle("is-open", !open);
+  if (menuButton.getAttribute("aria-expanded") === "true") {
+    closeMenu();
+    return;
+  }
+  menuButton.setAttribute("aria-expanded", "true");
+  nav.classList.add("is-open");
+  nav.querySelector("a")?.focus();
 });
 nav.addEventListener("click", event => {
   if (event.target.closest("a")) closeMenu();

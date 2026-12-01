@@ -116,13 +116,17 @@ main:focus { outline: none; }
 .site-nav a:hover, .site-footer nav a:hover, a[aria-current="page"] { color: var(--blue); text-decoration: underline; }
 
 .menu-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
   border: 1px solid #d9dffc;
   border-radius: var(--button-radius);
   background: #f3f5fe;
-  color: var(--ink);
-  font-weight: 800;
-  padding: .55rem .95rem;
 }
+.menu-toggle img { width: 1.5rem; height: 1.5rem; }
+.menu-toggle[aria-expanded="true"] { background: #e6ecff; }
 
 .button {
   min-height: 3rem;
@@ -144,6 +148,8 @@ main:focus { outline: none; }
   background: var(--blue);
   box-shadow: 0 .38rem .9rem #1d3df03d;
 }
+.button-secondary { border-color: #e1e7fa; background: #fff; color: var(--ink); }
+.button-secondary:hover { color: var(--blue); }
 
 .header-actions { display: flex; align-items: center; justify-self: end; gap: .55rem; }
 .button-call { background: var(--blue); color: #fff; white-space: nowrap; }
@@ -608,8 +614,8 @@ h2 {
   .site-header-inner { grid-template-columns: minmax(0, 1fr) auto auto; gap: .45rem; }
   .site-header .brand-mark { grid-column: 1; grid-row: 1; }
   .site-header .brand-mark span { line-height: 1.1; white-space: normal; }
-  .menu-toggle { grid-column: 2; grid-row: 1; justify-self: end; }
-  .header-actions { grid-column: 3; grid-row: 1; }
+  .header-actions { grid-column: 2; grid-row: 1; }
+  .menu-toggle { grid-column: 3; grid-row: 1; justify-self: end; }
   .site-nav { grid-column: 1 / -1; justify-content: space-between; padding: .65rem .85rem; }
   .enhanced .site-nav:not(.is-open) { display: none; }
   .enhanced .site-nav.is-open {
@@ -654,7 +660,6 @@ h2 {
 @media (max-width: 470px) {
   .site-header .brand-mark { gap: .35rem; }
   .site-header .brand-mark img { width: 1.7rem; height: 1.7rem; }
-  .menu-toggle { padding-inline: .62rem; font-size: .85rem; }
   .header-actions .button-call { padding-inline: .68rem; font-size: .85rem; }
   .section-header { align-items: start; flex-wrap: wrap; }
   .hero-actions .button { padding-inline: .9rem; }
