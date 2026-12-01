@@ -19,7 +19,7 @@
     <img src="../assets/home-icon.svg" width="32" height="32" alt="">
   </a>
       <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Меню</button>
-      <nav id="site-nav" class="site-nav" aria-label="Основная навигация"><a href="../catalog/" aria-current="page">Каталог</a><a href="../services/">Услуги</a><a href="../projects/">Проекты</a><a href="../contacts/">Контакты</a></nav>
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация"><a href="../catalog/" aria-current="page">Каталог</a><a href="../services/">Услуги</a><a href="../projects/">Проекты</a><a href="../documents/">Документы</a><a href="../contacts/">Контакты</a></nav>
       <a class="button button-call" href="../contacts/#call">Позвонить</a>
     </div>
   </header>
@@ -32,7 +32,7 @@
     <div class="section-stack subpage"><div class="page-intro"><h1>Каталог зданий и конструкций</h1><p>Склады, ангары, магазины, кафе, фермы и другие объекты. Выберите категорию, чтобы посмотреть варианты исполнения.</p></div><section class="catalog-panel catalog-full" aria-labelledby="catalog-filters-label" data-catalog>
     <h2 class="sr-only" id="catalog-filters-label">Категории каталога</h2>
     <div class="filters" role="group" aria-label="Фильтр по типу объекта" hidden>
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">Все</button><button class="chip" type="button" data-filter="warehouses" aria-pressed="false">Склады</button><button class="chip" type="button" data-filter="hangars" aria-pressed="false">Ангары</button><button class="chip" type="button" data-filter="shops" aria-pressed="false">Магазины</button><button class="chip" type="button" data-filter="cafes" aria-pressed="false">Кафе и рестораны</button><button class="chip" type="button" data-filter="workshops" aria-pressed="false">Производство</button><button class="chip" type="button" data-filter="auto-service" aria-pressed="false">СТО</button><button class="chip" type="button" data-filter="garages" aria-pressed="false">Гаражи</button><button class="chip" type="button" data-filter="agriculture" aria-pressed="false">Фермы и агрообъекты</button><button class="chip" type="button" data-filter="grain-storage" aria-pressed="false">Зернохранилища</button><button class="chip" type="button" data-filter="steel-structures" aria-pressed="false">Металлоконструкции</button><button class="chip" type="button" data-filter="sandwich-panels" aria-pressed="false">Сэндвич-панели</button><button class="chip" type="button" data-filter="profiled-sheet" aria-pressed="false">Профлист</button><button class="chip" type="button" data-filter="fabric-structures" aria-pressed="false">Тентовые конструкции</button><button class="chip" type="button" data-filter="canopies" aria-pressed="false">Козырьки и навесы</button>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">Все</button><button class="chip" type="button" data-filter="warehouses" aria-pressed="false">Склады</button><button class="chip" type="button" data-filter="hangars" aria-pressed="false">Ангары</button><button class="chip" type="button" data-filter="shops" aria-pressed="false">Магазины</button><button class="chip" type="button" data-filter="cafes" aria-pressed="false">Бары, кафе, рестораны и барнхаусы</button><button class="chip" type="button" data-filter="workshops" aria-pressed="false">Производство</button><button class="chip" type="button" data-filter="auto-service" aria-pressed="false">СТО</button><button class="chip" type="button" data-filter="garages" aria-pressed="false">Гаражи</button><button class="chip" type="button" data-filter="agriculture" aria-pressed="false">Фермы и агрообъекты</button><button class="chip" type="button" data-filter="grain-storage" aria-pressed="false">Зернохранилища</button><button class="chip" type="button" data-filter="steel-structures" aria-pressed="false">Металлоконструкции</button><button class="chip" type="button" data-filter="sandwich-panels" aria-pressed="false">Сэндвич-панели</button><button class="chip" type="button" data-filter="profiled-sheet" aria-pressed="false">Профлист</button><button class="chip" type="button" data-filter="fabric-structures" aria-pressed="false">Тентовые конструкции</button><button class="chip" type="button" data-filter="canopies" aria-pressed="false">Козырьки и навесы</button>
     </div>
     <p class="sr-only" data-filter-status role="status"></p>
     <div class="catalog-grid" data-catalog-grid>
@@ -64,8 +64,8 @@
         <a href="../catalog/cafes/">
           <div class="category-image"><img src="../assets/catalog-cafes.webp" alt="" loading="lazy" decoding="async"></div>
           <div class="category-caption">
-            <h3>Кафе и рестораны</h3>
-            <p>Каркасные здания для кафе и ресторанов с остеклённым залом и возможностью предусмотреть крытую террасу.</p>
+            <h3>Бары, кафе, рестораны и барнхаусы</h3>
+            <p>Бары, кафе, рестораны и барнхаусы на стальном каркасе с ограждением из сэндвич-панелей. В проекте можно предусмотреть панорамное остекление и крытую террасу.</p>
           </div>
         </a>
       </article><article class="category-card" data-category="workshops">
@@ -157,7 +157,7 @@
         <label for="building-type">Тип объекта</label>
         <select id="building-type" name="type" required>
           <option value="">Выберите тип</option>
-          <option value="warehouses">Склад</option><option value="hangars">Ангар</option><option value="shops">Магазин</option><option value="cafes">Кафе или ресторан</option><option value="workshops">Производственный цех</option><option value="auto-service">СТО</option><option value="garages">Гараж</option><option value="agriculture">Сельскохозяйственное здание</option><option value="grain-storage">Зернохранилище</option><option value="steel-structures">Металлоконструкция</option><option value="sandwich-panels">Здание из сэндвич-панелей</option><option value="profiled-sheet">Здание из профлиста</option><option value="fabric-structures">Каркасно-тентовая конструкция</option><option value="canopies">Козырёк или навес</option>
+          <option value="warehouses">Склад</option><option value="hangars">Ангар</option><option value="shops">Магазин</option><option value="cafes">Бар, кафе, ресторан или барнхаус</option><option value="workshops">Производственный цех</option><option value="auto-service">СТО</option><option value="garages">Гараж</option><option value="agriculture">Сельскохозяйственное здание</option><option value="grain-storage">Зернохранилище</option><option value="steel-structures">Металлоконструкция</option><option value="sandwich-panels">Здание из сэндвич-панелей</option><option value="profiled-sheet">Здание из профлиста</option><option value="fabric-structures">Каркасно-тентовая конструкция</option><option value="canopies">Козырёк или навес</option>
           <option value="other">Другое</option>
         </select>
       </div>
@@ -180,7 +180,7 @@
       <a class="brand-mark" href="../" aria-label="Железные дома — главная">
     <img src="../assets/home-icon.svg" width="32" height="32" alt="">
   </a>
-      <nav aria-label="Навигация в подвале"><a href="../catalog/" aria-current="page">Каталог</a><a href="../services/">Услуги</a><a href="../projects/">Проекты</a><a href="../contacts/">Контакты</a></nav>
+      <nav aria-label="Навигация в подвале"><a href="../catalog/" aria-current="page">Каталог</a><a href="../services/">Услуги</a><a href="../projects/">Проекты</a><a href="../documents/">Документы</a><a href="../contacts/">Контакты</a></nav>
     </footer>
   </div>
 </body>

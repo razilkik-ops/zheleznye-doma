@@ -19,7 +19,7 @@
     <img src="../assets/home-icon.svg" width="32" height="32" alt="">
   </a>
       <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Меню</button>
-      <nav id="site-nav" class="site-nav" aria-label="Основная навигация"><a href="../catalog/">Каталог</a><a href="../services/" aria-current="page">Услуги</a><a href="../projects/">Проекты</a><a href="../contacts/">Контакты</a></nav>
+      <nav id="site-nav" class="site-nav" aria-label="Основная навигация"><a href="../catalog/">Каталог</a><a href="../services/" aria-current="page">Услуги</a><a href="../projects/">Проекты</a><a href="../documents/">Документы</a><a href="../contacts/">Контакты</a></nav>
       <a class="button button-call" href="../contacts/#call">Позвонить</a>
     </div>
   </header>
@@ -34,9 +34,28 @@
       <div class="service-detail">
         <div class="service-detail-image"><img src="../assets/structure.webp" alt="Горизонтальные балки и колонны стального каркаса" fetchpriority="high" decoding="async"></div>
         <div class="service-details">
-          <article id="design"><h2>Проектирование</h2><p>Уточняем назначение здания, габариты и условия участка. Подбираем схему каркаса и готовим проектную документацию для согласованного решения.</p></article><article id="supply"><h2>Изготовление и поставка</h2><p>Комплектуем заказ по проекту. Поставляем стальной каркас, крепёж и ограждающие материалы, согласуем состав и порядок доставки.</p></article><article id="installation"><h2>Монтаж</h2><p>Собираем каркас на площадке и устанавливаем ограждающие конструкции. Объём работ и очередность этапов согласуем для каждого объекта.</p></article>
+          <article id="design"><h2>Проектирование</h2><p>Уточняем назначение здания, габариты и условия участка. Подбираем схему каркаса и готовим проектную документацию для согласованного решения.</p></article><article id="supply"><h2>Изготовление и поставка</h2><p>Изготавливаем металлоконструкции на собственном производстве. Проверяем и маркируем детали, комплектуем крепёж и ограждающие материалы, согласуем порядок доставки.</p></article><article id="installation"><h2>Монтаж</h2><p>Выполняем строительные и монтажные работы по согласованному проекту. Собираем каркас, устанавливаем ограждающие конструкции и сдаём объект заказчику.</p></article>
         </div>
       </div>
+      <section class="engineering-panel" id="foundation" aria-labelledby="foundation-title">
+    <div class="foundation-overview">
+      <div>
+        <h2 id="foundation-title">Комплексное решение фундамента</h2>
+        <p>Для промышленных зданий и ангаров один из вариантов основания сочетает сваи, ростверк и плиту. Подбираем решение с учётом грунта, нагрузок и назначения здания.</p>
+      </div>
+      <img src="../assets/foundation-site.webp" alt="Бетонная плита фундамента на площадке строительства промышленного здания" loading="lazy" decoding="async">
+    </div>
+    <ol class="work-steps ">
+    <li><h3>Сваи</h3><p>Передают нагрузку на несущие слои грунта.</p></li><li><h3>Ростверк</h3><p>Связывает сваи и распределяет нагрузку от здания.</p></li><li><h3>Плита</h3><p>Образует основание под пол. При необходимости предусматриваем упрочнение поверхности.</p></li>
+  </ol>
+  </section>
+      <section class="engineering-panel production-panel" id="production" aria-labelledby="production-title">
+    <h2 id="production-title">Производственный цикл и контроль качества</h2>
+    <p>Проверяем качество на каждом этапе. Заказчик получает маркированный комплект деталей, ведомость элементов и документы по итогам работ.</p>
+    <ol class="work-steps work-steps-production">
+    <li><h3>Проектирование</h3><p>Согласуем планировку, нагрузки и чертежи металлоконструкций.</p></li><li><h3>Производство</h3><p>Изготавливаем и маркируем элементы каркаса в своём цехе.</p></li><li><h3>Контроль качества</h3><p>Проверяем размеры деталей, комплектность и соответствие проекту.</p></li><li><h3>Доставка и монтаж</h3><p>Доставляем комплект, собираем каркас и передаём документы по выполненным работам.</p></li>
+  </ol>
+  </section>
       <section aria-labelledby="process-title">
     <h2 id="process-title">Как мы работаем</h2>
     <ol class="process-grid">
@@ -62,7 +81,7 @@
         <label for="building-type">Тип объекта</label>
         <select id="building-type" name="type" required>
           <option value="">Выберите тип</option>
-          <option value="warehouses">Склад</option><option value="hangars">Ангар</option><option value="shops">Магазин</option><option value="cafes">Кафе или ресторан</option><option value="workshops">Производственный цех</option><option value="auto-service">СТО</option><option value="garages">Гараж</option><option value="agriculture">Сельскохозяйственное здание</option><option value="grain-storage">Зернохранилище</option><option value="steel-structures">Металлоконструкция</option><option value="sandwich-panels">Здание из сэндвич-панелей</option><option value="profiled-sheet">Здание из профлиста</option><option value="fabric-structures">Каркасно-тентовая конструкция</option><option value="canopies">Козырёк или навес</option>
+          <option value="warehouses">Склад</option><option value="hangars">Ангар</option><option value="shops">Магазин</option><option value="cafes">Бар, кафе, ресторан или барнхаус</option><option value="workshops">Производственный цех</option><option value="auto-service">СТО</option><option value="garages">Гараж</option><option value="agriculture">Сельскохозяйственное здание</option><option value="grain-storage">Зернохранилище</option><option value="steel-structures">Металлоконструкция</option><option value="sandwich-panels">Здание из сэндвич-панелей</option><option value="profiled-sheet">Здание из профлиста</option><option value="fabric-structures">Каркасно-тентовая конструкция</option><option value="canopies">Козырёк или навес</option>
           <option value="other">Другое</option>
         </select>
       </div>
@@ -85,7 +104,7 @@
       <a class="brand-mark" href="../" aria-label="Железные дома — главная">
     <img src="../assets/home-icon.svg" width="32" height="32" alt="">
   </a>
-      <nav aria-label="Навигация в подвале"><a href="../catalog/">Каталог</a><a href="../services/" aria-current="page">Услуги</a><a href="../projects/">Проекты</a><a href="../contacts/">Контакты</a></nav>
+      <nav aria-label="Навигация в подвале"><a href="../catalog/">Каталог</a><a href="../services/" aria-current="page">Услуги</a><a href="../projects/">Проекты</a><a href="../documents/">Документы</a><a href="../contacts/">Контакты</a></nav>
     </footer>
   </div>
 </body>
