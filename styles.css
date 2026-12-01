@@ -228,23 +228,28 @@ h2 {
 
 .services-preview {
   display: grid;
-  grid-template-columns: 1.77fr 1fr;
+  grid-template-columns: minmax(0, 1.66fr) minmax(0, 1fr);
   gap: var(--gap);
 }
-.services-image { border-radius: var(--radius); overflow: hidden; background: #edf0f7; }
-.services-image img { height: 100%; aspect-ratio: 2.12; object-fit: cover; object-position: 50% 53%; }
+.services-image, .service-detail-image { border-radius: var(--radius); overflow: hidden; background: #edf0f7; }
+.services-image img, .service-detail-image img { aspect-ratio: 2; object-fit: cover; }
+.services-image img { height: 100%; }
 .service-links { display: grid; grid-auto-rows: 1fr; gap: var(--gap); }
 .service-links a {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(3.25rem, 6.85vw, 6.65rem);
   align-items: center;
-  padding: .66em clamp(.85rem, 2.5vw, 2.2rem);
+  gap: clamp(.55rem, 1vw, 1rem);
+  padding: .42rem clamp(.8rem, 1.65vw, 1.45rem);
   border-radius: var(--panel-radius);
   background: #ebe9fc;
-  font-size: clamp(1rem, 2.7vw, 2.28rem);
+  font-size: clamp(1rem, 2.3vw, 2.05rem);
   font-weight: 800;
   letter-spacing: -.058em;
   line-height: 1.08;
+  overflow-wrap: anywhere;
 }
+.service-art { width: 100%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 .3rem .47rem #373b7e26); }
 .service-links a:hover { color: var(--blue); box-shadow: inset 0 0 0 1px #b9c2fa; }
 
 .catalog-panel {
@@ -475,10 +480,9 @@ h2 {
 .facts-grid dt { font-size: 1.2rem; font-weight: 800; margin-bottom: .45rem; }
 .facts-grid dd, .service-details p, .portfolio-card p { line-height: 1.55; color: var(--ink-muted); }
 .back-link { align-self: start; margin-bottom: 1rem; }
-.service-detail { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
-.service-detail-image { border-radius: var(--radius); overflow: hidden; background: #edf0f7; }
-.service-detail-image img { aspect-ratio: 1.55; object-fit: cover; }
+.service-detail { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
 .service-details { display: grid; gap: var(--gap); }
+.service-details article { display: grid; grid-template-columns: minmax(0, 1fr) clamp(4rem, 8.5vw, 7rem); align-items: center; gap: clamp(.65rem, 1.2vw, 1.2rem); overflow-wrap: anywhere; }
 .service-details h2, .portfolio-card h2 { font-size: clamp(1.35rem, 2.8vw, 2rem); margin-bottom: .6rem; }
 .service-details article:target, .portfolio-card:target { border-color: #9dabff; box-shadow: 0 0 0 3px #223ecc15; }
 .portfolio-card { overflow: hidden; padding: 0; }
@@ -625,9 +629,9 @@ h2 {
     background: linear-gradient(164deg, #f4eeff 0%, #e5ebfff7 29%, #dce9fce8 42%, #dce9fc8a 55%, #dce9fc24 69%, transparent 79%);
   }
   .services-preview { gap: .65rem; grid-template-columns: 1fr; }
-  .services-image img { aspect-ratio: 1.9; }
   .service-links { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
-  .service-links a { font-size: clamp(.84rem, 2.85vw, 1.45rem); padding: .8rem .56rem; justify-content: center; text-align: center; overflow-wrap: anywhere; }
+  .service-links a { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; gap: .45rem; padding: .75rem .55rem; font-size: clamp(.95rem, 2.45vw, 1.2rem); text-align: center; }
+  .service-links .service-art { grid-row: 1; width: min(100%, 5.4rem); }
   .filters { gap: .4rem; flex-wrap: nowrap; overflow-x: auto; padding: .3rem; margin-inline: -.3rem; scrollbar-width: thin; }
   .chip { flex: 0 0 auto; min-height: 2.25rem; font-size: .88rem; padding-inline: .8rem; }
   .catalog-home .catalog-grid { grid-auto-columns: calc((100% - var(--gap)) / 2); }
@@ -655,7 +659,8 @@ h2 {
   .section-header { align-items: start; flex-wrap: wrap; }
   .hero-actions .button { padding-inline: .9rem; }
   .service-links { grid-template-columns: 1fr; }
-  .service-links a { justify-content: start; padding-inline: 1rem; font-size: 1rem; text-align: left; overflow-wrap: normal; }
+  .service-links a { grid-template-columns: minmax(0, 1fr) 4.65rem; justify-items: stretch; padding: .45rem 1rem; font-size: 1.05rem; text-align: left; }
+  .service-links .service-art { grid-row: auto; width: 100%; }
   .catalog-panel .section-header { flex-wrap: nowrap; align-items: baseline; margin-bottom: 1rem; }
   .catalog-panel .section-header .text-link { flex-shrink: 0; font-size: .83rem; }
   .catalog-panel .section-header h2 { font-size: clamp(1.3rem, 6.7vw, 1.85rem); }
@@ -682,6 +687,8 @@ h2 {
 
 @media (max-width: 360px) {
   h2 { font-size: clamp(1.5rem, 8vw, 1.8rem); overflow-wrap: anywhere; }
+  .service-details article { grid-template-columns: minmax(0, 1fr) 3.75rem; }
+  .service-details h2 { font-size: clamp(1.05rem, 5.8vw, 1.35rem); }
   .site-header .brand-mark span { display: none; }
   .catalog-full .catalog-grid { grid-template-columns: 1fr; }
   .trust-points, .concept-grid { grid-template-columns: 1fr; }
