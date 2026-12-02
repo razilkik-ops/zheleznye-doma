@@ -43,127 +43,67 @@
     <li><a href="../">Главная</a></li>
     <li aria-current="page">Каталог</li>
   </ol></nav>
-    <div class="section-stack subpage"><div class="page-intro"><h1>Каталог зданий и конструкций</h1><p>Склады, ангары, магазины, кафе, фермы и другие объекты. Выберите категорию, чтобы посмотреть варианты исполнения.</p></div><section class="catalog-panel catalog-full" aria-labelledby="catalog-filters-label" data-catalog>
-    <h2 class="sr-only" id="catalog-filters-label">Категории каталога</h2>
-    <div class="filters" role="group" aria-label="Фильтр по типу объекта" hidden>
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">Все</button><button class="chip" type="button" data-filter="warehouses" aria-pressed="false">Склады</button><button class="chip" type="button" data-filter="hangars" aria-pressed="false">Ангары</button><button class="chip" type="button" data-filter="shops" aria-pressed="false">Магазины</button><button class="chip" type="button" data-filter="cafes" aria-pressed="false">Бары, кафе, рестораны и барнхаусы</button><button class="chip" type="button" data-filter="workshops" aria-pressed="false">Производство</button><button class="chip" type="button" data-filter="auto-service" aria-pressed="false">СТО</button><button class="chip" type="button" data-filter="garages" aria-pressed="false">Гаражи</button><button class="chip" type="button" data-filter="agriculture" aria-pressed="false">Фермы и агрообъекты</button><button class="chip" type="button" data-filter="grain-storage" aria-pressed="false">Зернохранилища</button><button class="chip" type="button" data-filter="steel-structures" aria-pressed="false">Металлоконструкции</button><button class="chip" type="button" data-filter="sandwich-panels" aria-pressed="false">Сэндвич-панели</button><button class="chip" type="button" data-filter="profiled-sheet" aria-pressed="false">Профлист</button><button class="chip" type="button" data-filter="fabric-structures" aria-pressed="false">Тентовые конструкции</button><button class="chip" type="button" data-filter="canopies" aria-pressed="false">Козырьки и навесы</button>
-    </div>
-    <p class="sr-only" data-filter-status role="status"></p>
-    <div class="catalog-grid" data-catalog-grid>
-      <article class="category-card" data-category="warehouses">
-        <a href="../catalog/warehouses/">
-          <div class="category-image"><img src="../assets/object-warehouse-blue-facade.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Склады</h3>
-            <p>Холодные и утеплённые склады для хранения, комплектации и отгрузки товаров.</p>
-          </div>
+    <div class="section-stack subpage"><div class="page-intro"><h1>Каталог зданий и конструкций</h1></div><section class="catalog-panel catalog-full" aria-labelledby="catalog-categories" data-catalog>
+    <h2 class="sr-only" id="catalog-categories">Категории каталога</h2>
+    <ul class="catalog-grid">
+      <li class="category-card">
+        <a href="../catalog/warehouses/" data-category="warehouses">
+          <img src="../assets/catalog-warehouses-visualization.webp" alt="Склады" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="hangars">
-        <a href="../catalog/hangars/">
-          <div class="category-image"><img src="../assets/object-hangar-blue-front.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Ангары</h3>
-            <p>Просторные здания для хранения техники, оборудования и материалов.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/hangars/" data-category="hangars">
+          <img src="../assets/catalog-hangars-visualization.webp" alt="Ангары" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="shops">
-        <a href="../catalog/shops/">
-          <div class="category-image"><img src="../assets/object-shop-aleksandrina.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Магазины</h3>
-            <p>Отдельно стоящие магазины и торговые павильоны с витринами, входной группой и местом для разгрузки.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/shops/" data-category="shops">
+          <img src="../assets/catalog-shops-visualization.webp" alt="Магазины" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="cafes">
-        <a href="../catalog/cafes/">
-          <div class="category-image"><img src="../assets/object-cafe-glass-terrace.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Бары, кафе, рестораны и барнхаусы</h3>
-            <p>Бары, кафе, рестораны и барнхаусы на стальном каркасе с ограждением из сэндвич-панелей. В проекте можно предусмотреть панорамное остекление и крытую террасу.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/cafes/" data-category="cafes">
+          <img src="../assets/catalog-cafes-visualization.webp" alt="Бары, кафе, рестораны и барнхаусы" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="workshops">
-        <a href="../catalog/workshops/">
-          <div class="category-image"><img src="../assets/object-workshop-postavy.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Цеха</h3>
-            <p>Производственные здания, спроектированные под оборудование и рабочие процессы.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/workshops/" data-category="workshops">
+          <img src="../assets/catalog-workshops-visualization.webp" alt="Цеха" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="auto-service">
-        <a href="../catalog/auto-service/">
-          <div class="category-image"><img src="../assets/object-service-two-bays.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>СТО</h3>
-            <p>Здания для автосервиса с удобным въездом и планировкой под рабочие посты.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/auto-service/" data-category="auto-service">
+          <img src="../assets/catalog-auto-service-visualization.webp" alt="СТО" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="garages">
-        <a href="../catalog/garages/">
-          <div class="category-image"><img src="../assets/object-garage-timber-front.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Гаражи</h3>
-            <p>Металлокаркасные гаражи для автомобиля, инструмента и сезонного хранения.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/garages/" data-category="garages">
+          <img src="../assets/catalog-garages-visualization.webp" alt="Гаражи" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="agriculture">
-        <a href="../catalog/agriculture/">
-          <div class="category-image"><img src="../assets/object-hangar-blue.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Фермы и агрообъекты</h3>
-            <p>Стальные здания для ферм, хранения техники, кормов и урожая.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/agriculture/" data-category="agriculture">
+          <img src="../assets/catalog-agriculture-visualization.webp" alt="Фермы и агрообъекты" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="grain-storage">
-        <a href="../catalog/grain-storage/">
-          <div class="category-image"><img src="../assets/object-storage-wide-doors.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Зернохранилища</h3>
-            <p>Арочные и рамные здания для напольного хранения зерна с проездами для загрузки и выгрузки.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/grain-storage/" data-category="grain-storage">
+          <img src="../assets/catalog-grain-storage-visualization.webp" alt="Зернохранилища" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="steel-structures">
-        <a href="../catalog/steel-structures/">
-          <div class="category-image"><img src="../assets/object-steel-frame-installation.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Металлоконструкции</h3>
-            <p>Стальные каркасы и несущие элементы для зданий, пристроек и навесов.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/steel-structures/" data-category="steel-structures">
+          <img src="../assets/catalog-steel-structures-visualization.webp" alt="Металлоконструкции" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="sandwich-panels">
-        <a href="../catalog/sandwich-panels/">
-          <div class="category-image"><img src="../assets/object-sandwich-gate.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Здания из сэндвич-панелей</h3>
-            <p>Утеплённые каркасные здания из сэндвич-панелей для торговли, производства, складов и сервиса.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/sandwich-panels/" data-category="sandwich-panels">
+          <img src="../assets/catalog-sandwich-panels-visualization.webp" alt="Здания из сэндвич-панелей" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="profiled-sheet">
-        <a href="../catalog/profiled-sheet/">
-          <div class="category-image"><img src="../assets/object-warehouse-profiled.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Здания из профлиста</h3>
-            <p>Холодные здания со стальным каркасом и обшивкой из профлиста для хранения и хозяйственных задач.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/profiled-sheet/" data-category="profiled-sheet">
+          <img src="../assets/catalog-profiled-sheet-visualization.webp" alt="Здания из профлиста" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="fabric-structures">
-        <a href="../catalog/fabric-structures/">
-          <div class="category-image"><img src="../assets/object-warehouse-profiled.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Каркасно-тентовые конструкции</h3>
-            <p>Здания со стальным каркасом и натяжным тентом для хранения техники, материалов и сельхозпродукции.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/fabric-structures/" data-category="fabric-structures">
+          <img src="../assets/catalog-fabric-structures-visualization.webp" alt="Каркасно-тентовые конструкции" loading="lazy" decoding="async">
         </a>
-      </article><article class="category-card" data-category="canopies">
-        <a href="../catalog/canopies/">
-          <div class="category-image"><img src="../assets/object-canopy-steel-frame.webp" alt="" loading="lazy" decoding="async"></div>
-          <div class="category-caption">
-            <h3>Козырьки и навесы</h3>
-            <p>Металлические козырьки и открытые навесы для входов, парковок и площадок погрузки.</p>
-          </div>
+      </li><li class="category-card">
+        <a href="../catalog/canopies/" data-category="canopies">
+          <img src="../assets/catalog-canopies-visualization.webp" alt="Козырьки и навесы" loading="lazy" decoding="async">
         </a>
-      </article>
-    </div>
+      </li>
+    </ul>
   </section><section class="quote-panel" id="quote" aria-labelledby="quote-title">
     <h2 id="quote-title">Рассчитаем стоимость вашего здания</h2>
     <form class="quote-form" method="post" data-quote-form aria-describedby="quote-note">

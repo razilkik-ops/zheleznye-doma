@@ -34,51 +34,12 @@ mobile.addEventListener("change", updateMenu);
 document.documentElement.classList.add("enhanced");
 updateMenu();
 
-const catalog = document.querySelector(".catalog-full[data-catalog]");
+const catalog = document.querySelector("[data-catalog]");
 if (catalog) {
-  const filters = catalog.querySelector(".filters");
-  const buttons = [...catalog.querySelectorAll("[data-filter]")];
-  const cards = [...catalog.querySelectorAll("[data-category]")];
-  const grid = catalog.querySelector("[data-catalog-grid]");
-  const status = catalog.querySelector("[data-filter-status]");
-  const available = new Set(buttons.map(button => button.dataset.filter));
-
-  function applyFilter(value) {
-    const selected = available.has(value) ? value : "all";
-    buttons.forEach(button => {
-      button.setAttribute("aria-pressed", String(button.dataset.filter === selected));
-    });
-    let count = 0;
-    cards.forEach(card => {
-      card.hidden = selected !== "all" && card.dataset.category !== selected;
-      if (!card.hidden) count += 1;
-    });
-    if (grid.hasAttribute("tabindex")) grid.scrollLeft = 0;
-    catalog.dataset.selected = selected;
-    status.textContent = `Показано категорий: ${count}`;
-  }
-
-  function restoreFilter() {
-    const value = new URLSearchParams(window.location.search).get("category");
-    applyFilter(value);
-    const selected = buttons.find(button => button.getAttribute("aria-pressed") === "true");
-    selected.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant", container: "nearest" });
-  }
-
-  const start = new URLSearchParams(window.location.search).get("category");
-  applyFilter(start);
-  filters.hidden = false;
-  filters.addEventListener("click", event => {
-    const button = event.target.closest("[data-filter]");
-    if (!button || button.dataset.filter === catalog.dataset.selected) return;
-    const value = button.dataset.filter;
-    const url = new URL(window.location.href);
-    if (value === "all") url.searchParams.delete("category");
-    else url.searchParams.set("category", value);
-    window.history.pushState({}, "", url);
-    applyFilter(value);
-  });
-  window.addEventListener("popstate", restoreFilter);
+  const legacyCategory = new URLSearchParams(window.location.search).get("category");
+  const categoryLink = [...catalog.querySelectorAll("[data-category]")]
+    .find(link => link.dataset.category === legacyCategory);
+  if (categoryLink) window.location.replace(categoryLink.href);
 }
 
 for (const slider of document.querySelectorAll("[data-slider]")) {
@@ -86,6 +47,7 @@ for (const slider of document.querySelectorAll("[data-slider]")) {
   const controls = slider.querySelector(".slider-controls");
   const previous = controls.querySelector("[data-slide-back]");
   const next = controls.querySelector("[data-slide-forward]");
+  const position = slider.querySelector("[data-slide-position]");
   const cards = [...track.children];
 
   function updateSlider() {
@@ -93,6 +55,14 @@ for (const slider of document.querySelectorAll("[data-slider]")) {
     controls.hidden = end < 2;
     previous.setAttribute("aria-disabled", String(track.scrollLeft < 2));
     next.setAttribute("aria-disabled", String(track.scrollLeft >= end - 2));
+    if (position) {
+      const start = cards[0].offsetLeft;
+      const middle = track.scrollLeft + track.clientWidth / 2;
+      const selected = cards.findLastIndex(card => card.offsetLeft - start <= middle);
+      const label = `${selected + 1} / ${cards.length}`;
+      if (position.textContent !== label) position.textContent = label;
+      position.hidden = controls.hidden;
+    }
   }
 
   function step(direction, button) {
@@ -137,9 +107,9 @@ if (lightbox && typeof lightbox.showModal === "function") {
     if (!item) return;
 
     selected = index;
-    image.alt = item.dataset.lightboxCaption;
+    image.alt = item.dataset.lightboxAlt || item.dataset.lightboxCaption;
     image.src = item.href;
-    status.textContent = `${selected + 1} / ${items.length} · ${image.alt}`;
+    status.textContent = `${selected + 1} / ${items.length} · ${item.dataset.lightboxCaption}`;
     previous.setAttribute("aria-disabled", String(selected === 0));
     next.setAttribute("aria-disabled", String(selected === items.length - 1));
   }
