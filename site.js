@@ -81,10 +81,9 @@ if (catalog) {
   window.addEventListener("popstate", restoreFilter);
 }
 
-const documentSlider = document.querySelector("[data-document-slider]");
-if (documentSlider) {
-  const track = documentSlider.querySelector(".document-track");
-  const controls = documentSlider.querySelector(".document-slider-controls");
+for (const slider of document.querySelectorAll("[data-slider]")) {
+  const track = slider.querySelector("[data-slider-track]");
+  const controls = slider.querySelector(".slider-controls");
   const previous = controls.querySelector("[data-slide-back]");
   const next = controls.querySelector("[data-slide-forward]");
   const cards = [...track.children];
@@ -109,9 +108,84 @@ if (documentSlider) {
 
   previous.addEventListener("click", () => step(-1, previous));
   next.addEventListener("click", () => step(1, next));
+  track.addEventListener("keydown", event => {
+    if (event.target !== track || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === "ArrowLeft") step(-1, previous);
+    else step(1, next);
+  });
   track.addEventListener("scroll", updateSlider, { passive: true });
   new ResizeObserver(updateSlider).observe(track);
   updateSlider();
+}
+
+const lightbox = document.querySelector("[data-lightbox]");
+if (lightbox && typeof lightbox.showModal === "function") {
+  const close = lightbox.querySelector("[data-lightbox-close]");
+  const previous = lightbox.querySelector("[data-slide-back]");
+  const next = lightbox.querySelector("[data-slide-forward]");
+  const status = lightbox.querySelector("[data-lightbox-status]");
+  const stage = lightbox.querySelector("[data-lightbox-stage]");
+  const image = stage.querySelector(".lightbox-image");
+  let items = [];
+  let opener;
+  let selected = 0;
+  let swipe;
+
+  function show(index) {
+    const item = items[index];
+    if (!item) return;
+
+    selected = index;
+    image.alt = item.dataset.lightboxCaption;
+    image.src = item.href;
+    status.textContent = `${selected + 1} / ${items.length} · ${image.alt}`;
+    previous.setAttribute("aria-disabled", String(selected === 0));
+    next.setAttribute("aria-disabled", String(selected === items.length - 1));
+  }
+
+  for (const gallery of document.querySelectorAll("[data-lightbox-gallery]")) {
+    const links = [...gallery.querySelectorAll("[data-lightbox-caption]")];
+    gallery.addEventListener("click", event => {
+      const link = event.target.closest("[data-lightbox-caption]");
+      if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      opener = link;
+      items = links;
+      show(links.indexOf(link));
+      lightbox.showModal();
+    });
+  }
+
+  close.addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("close", () => {
+    swipe = undefined;
+    image.removeAttribute("src");
+    opener?.focus({ preventScroll: true });
+  });
+  previous.addEventListener("click", () => show(selected - 1));
+  next.addEventListener("click", () => show(selected + 1));
+  lightbox.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    show(selected + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+  stage.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.pointerType !== "touch" || event.target.closest("button")) return;
+    swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener("pointerup", event => {
+    if (event.pointerId !== swipe?.id) return;
+    const horizontal = event.clientX - swipe.x;
+    const vertical = event.clientY - swipe.y;
+    swipe = undefined;
+    if (Math.abs(horizontal) > 45 && Math.abs(horizontal) > Math.abs(vertical)) {
+      show(selected + (horizontal < 0 ? 1 : -1));
+    }
+  });
+  stage.addEventListener("pointercancel", () => { swipe = undefined; });
 }
 
 const quoteForm = document.querySelector("[data-quote-form]");

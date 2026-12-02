@@ -292,18 +292,18 @@
       <noscript><p class="quote-note">Для подготовки черновика включите JavaScript.</p></noscript>
     </form>
   </section>
-      <section class="document-slider" id="certificates" aria-labelledby="home-certificates-title" data-document-slider>
+      <section class="document-slider" id="certificates" aria-labelledby="home-certificates-title" data-document-slider data-slider>
     <div class="section-header document-slider-header">
       <h2 id="home-certificates-title">Документы и сертификаты</h2>
       <div class="document-slider-actions">
         <a class="text-link" href="./documents/">Все документы</a>
-        <div class="document-slider-controls" role="group" aria-label="Листать документы" hidden>
-          <button type="button" data-slide-back aria-label="Предыдущий документ" aria-controls="document-track"><img src="./assets/chevron-down.png" alt="" width="16" height="16"></button>
-          <button type="button" data-slide-forward aria-label="Следующий документ" aria-controls="document-track"><img src="./assets/chevron-down.png" alt="" width="16" height="16"></button>
-        </div>
+        <div class="slider-controls" role="group" aria-label="Листать документы" hidden>
+    <button type="button" class="gallery-button gallery-button-back" aria-label="Предыдущий документ" data-slide-back aria-controls="document-track"><img src="./assets/chevron-down.png" alt="" width="16" height="16"></button>
+    <button type="button" class="gallery-button gallery-button-forward" aria-label="Следующий документ" data-slide-forward aria-controls="document-track"><img src="./assets/chevron-down.png" alt="" width="16" height="16"></button>
+  </div>
       </div>
     </div>
-    <ul class="document-track" id="document-track" tabindex="0" aria-label="Документы компании">
+    <ul class="slider-track document-track" id="document-track" data-slider-track tabindex="0" aria-label="Документы компании">
       <li class="document-slide">
         <a href="./assets/docs-registration.pdf">
           <div class="document-preview"><img src="./assets/docs-registration.webp" alt="" loading="lazy" decoding="async"></div>
