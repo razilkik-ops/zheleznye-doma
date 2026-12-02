@@ -282,16 +282,26 @@ h2 {
 .category-card { min-width: 0; }
 .category-card > a {
   display: block;
+  height: 100%;
   overflow: hidden;
   border: 2px solid #fff;
   border-radius: clamp(.8rem, 1.8vw, 1.4rem);
-  background: #edf0f9;
+  background: #fff;
   box-shadow: 0 .2rem .55rem #465ea918;
   transition: border-color 160ms ease;
 }
 .category-card > a:hover { border-color: #6d82fa; }
 .category-card > a:focus-visible { outline-offset: -4px; }
 .category-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.category-caption {
+  padding: .65rem clamp(.62rem, 1.3vw, 1.15rem) .8rem;
+  font-size: clamp(.9rem, 1.4vw, 1.24rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.category-card > a:hover .category-caption { color: var(--blue); }
 .project-card h3 {
   font-size: clamp(1rem, 1.75vw, 1.5rem);
   line-height: 1.13;
@@ -430,7 +440,9 @@ h2 {
 .detail-copy { align-self: center; min-width: 0; container-type: inline-size; }
 .detail-copy h1 { font-size: clamp(1.5rem, 9.3cqw, 5.3rem); overflow-wrap: anywhere; }
 .detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: clamp(1.15rem, 2vw, 1.8rem); }
-.detail-visual { min-width: 0; align-self: center; }
+.detail-cover { min-width: 0; align-self: center; margin: 0; }
+.detail-cover img { width: 100%; aspect-ratio: 3 / 2; border-radius: var(--panel-radius); object-fit: cover; }
+.detail-cover figcaption { margin-top: .55rem; }
 .facts-grid, .portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .facts-grid > div, .service-details article, .portfolio-card {
   padding: clamp(1rem, 2.5vw, 2rem);
@@ -622,13 +634,10 @@ h2 {
   grid-auto-columns: clamp(13rem, 18%, 15rem);
 }
 .media-slider { min-width: 0; }
-.media-slider-compact h2 { margin-bottom: .65rem; font-size: 1rem; letter-spacing: -.025em; }
 .media-track { grid-auto-columns: 100%; border-radius: var(--panel-radius); background: #e8ecf7; }
 .media-track a { display: block; cursor: zoom-in; }
 .media-track a:focus-visible { outline-offset: -4px; }
 .media-track img { width: 100%; height: clamp(14rem, 43vw, 34rem); object-fit: contain; }
-.media-slider-compact .media-track img { height: auto; aspect-ratio: 3 / 2; }
-.media-slider-illustrated .media-track img { object-fit: cover; }
 .media-toolbar, .media-navigation { display: flex; align-items: center; gap: .75rem; }
 .media-toolbar { margin-top: .6rem; }
 .media-navigation { margin-inline-start: auto; }

@@ -8,7 +8,7 @@
   <meta name="description" content="Стальные здания для ферм, хранения техники, кормов и урожая.">
   <link rel="icon" type="image/png" href="../../assets/favicon.png">
   <link rel="preload" href="../../assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=2013655c3722">
+  <link rel="stylesheet" href="../../styles.css?v=3726856eac75">
   <script type="module" src="../../site.js?v=0bccef2dfda6"></script>
 </head>
 <body>
@@ -48,14 +48,20 @@
             <div class="page-intro"><h1>Фермы и агрообъекты</h1><p>Стальные здания для ферм, хранения техники, кормов и урожая.</p></div>
             <div class="detail-actions">
               <a class="button button-primary" href="../../contacts/?type=agriculture#quote">Рассчитать стоимость</a>
+              <a class="text-link" href="#photos">Смотреть фотографии</a>
             </div>
           </div>
-          <div class="detail-visual"><section class="media-slider media-slider-compact" id="photos" aria-labelledby="photos-title" data-slider data-lightbox-gallery>
+          <figure class="detail-cover">
+            <img src="../../assets/catalog-agriculture-visualization.webp" alt="" fetchpriority="high" decoding="async">
+            <figcaption class="section-note">Визуализация</figcaption>
+          </figure>
+        </div>
+        <section class="media-slider" id="photos" aria-labelledby="photos-title" data-slider data-lightbox-gallery>
     <h2 id="photos-title">Фотографии объектов</h2>
     <ul class="slider-track media-track" id="photo-track" data-slider-track tabindex="0" aria-label="Фотографии объектов">
       <li>
         <a href="../../assets/object-hangar-blue.webp" aria-label="Открыть изображение: Арочный ангар с синим тентовым покрытием" data-lightbox-caption="Арочный ангар с синим тентовым покрытием">
-          <img src="../../assets/object-hangar-blue.webp" alt="" fetchpriority="high" decoding="async">
+          <img src="../../assets/object-hangar-blue.webp" alt="" loading="lazy" decoding="async">
         </a>
       </li><li>
         <a href="../../assets/object-hangar-blue-front.webp" aria-label="Открыть изображение: Торец тентового ангара" data-lightbox-caption="Торец тентового ангара">
@@ -104,8 +110,7 @@
   </div>
       </div>
     </div>
-  </section></div>
-        </div>
+  </section>
         <section aria-labelledby="specs-heading">
           <h2 id="specs-heading">Параметры и исполнение</h2>
           <dl class="facts-grid">
