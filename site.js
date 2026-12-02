@@ -34,7 +34,7 @@ mobile.addEventListener("change", updateMenu);
 document.documentElement.classList.add("enhanced");
 updateMenu();
 
-const catalog = document.querySelector("[data-catalog]");
+const catalog = document.querySelector(".catalog-full[data-catalog]");
 if (catalog) {
   const filters = catalog.querySelector(".filters");
   const buttons = [...catalog.querySelectorAll("[data-filter]")];
@@ -81,6 +81,39 @@ if (catalog) {
   window.addEventListener("popstate", restoreFilter);
 }
 
+const documentSlider = document.querySelector("[data-document-slider]");
+if (documentSlider) {
+  const track = documentSlider.querySelector(".document-track");
+  const controls = documentSlider.querySelector(".document-slider-controls");
+  const previous = controls.querySelector("[data-slide-back]");
+  const next = controls.querySelector("[data-slide-forward]");
+  const cards = [...track.children];
+
+  function updateSlider() {
+    const end = track.scrollWidth - track.clientWidth;
+    controls.hidden = end < 2;
+    previous.setAttribute("aria-disabled", String(track.scrollLeft < 2));
+    next.setAttribute("aria-disabled", String(track.scrollLeft >= end - 2));
+  }
+
+  function step(direction, button) {
+    if (button.getAttribute("aria-disabled") === "true") return;
+    const start = cards[0].offsetLeft;
+    const current = track.scrollLeft;
+    const positions = cards.map(card => card.offsetLeft - start);
+    const target = direction > 0
+      ? positions.find(position => position > current + 2)
+      : positions.findLast(position => position < current - 2);
+    track.scrollTo({ left: target ?? (direction > 0 ? track.scrollWidth : 0) });
+  }
+
+  previous.addEventListener("click", () => step(-1, previous));
+  next.addEventListener("click", () => step(1, next));
+  track.addEventListener("scroll", updateSlider, { passive: true });
+  new ResizeObserver(updateSlider).observe(track);
+  updateSlider();
+}
+
 const quoteForm = document.querySelector("[data-quote-form]");
 if (quoteForm) {
   const type = quoteForm.elements.namedItem("type");
@@ -105,7 +138,7 @@ if (quoteForm) {
     if (!quoteForm.reportValidity()) return;
 
     const contents = [
-      "Железные дома. Черновик заявки на расчёт",
+      "Металлоконструкции. Черновик заявки на расчёт",
       "Тип объекта: " + type.selectedOptions[0].text,
       "Размеры: " + dimensions.value.trim(),
       "Телефон: " + phone.value.trim()
@@ -113,7 +146,7 @@ if (quoteForm) {
     const url = URL.createObjectURL(new Blob([contents], { type: "text/plain;charset=utf-8" }));
     const download = document.createElement("a");
     download.href = url;
-    download.download = "zayavka-zheleznye-doma.txt";
+    download.download = "zayavka-metallokonstruktsii.txt";
     document.body.append(download);
     download.click();
     download.remove();
