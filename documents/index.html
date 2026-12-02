@@ -43,53 +43,92 @@
     <li><a href="../">Главная</a></li>
     <li aria-current="page">Документы и отзывы</li>
   </ol></nav>
-    <div class="section-stack subpage">
-      <div class="page-intro"><h1>Документы и отзывы</h1><p>Свидетельство о регистрации, сертификаты, отзывы заказчиков и примеры поставок.</p></div>
-      <section id="certificates" aria-labelledby="certificate-title">
+    <div class="section-stack subpage documents-page">
+      <div class="documents-intro">
+        <div class="page-intro"><h1>Документы и отзывы</h1></div>
+        <nav class="documents-nav" aria-label="Разделы страницы">
+          <a href="#certificates">
+            <strong>Свидетельство и сертификаты</strong>
+            <span>Регистрация компании и документы на конструкции</span>
+          </a><a href="#reviews">
+            <strong>Отзывы заказчиков</strong>
+            <span>Выдержки из писем о поставках и монтаже</span>
+          </a><a href="#supplies">
+            <strong>Примеры работ и поставок</strong>
+            <span>Объекты из перечня за 2022–2026 гг.</span>
+          </a>
+        </nav>
+      </div>
+      <section class="documents-section" id="certificates" aria-labelledby="certificate-title" tabindex="-1">
         <h2 id="certificate-title">Свидетельство и сертификаты</h2>
-        <div class="document-groups">
-          <article class="document-group">
-            <h3>ООО «ГС Ритейл»</h3>
-            <p>Государственная регистрация от 24 ноября 2020 г. Регистрационный номер 692173236.</p>
-            <ul class="document-files">
-              <li><a href="../assets/docs-registration.pdf">Свидетельство о государственной регистрации <span>PDF</span></a></li>
-            </ul>
-          </article><article class="document-group">
-            <h3>ООО «Родаймес Плюс»</h3>
-            <p>Сертификат продукции собственного производства № BYPR4109063801 с приложениями. Сертификат соответствия на стальные строительные конструкции по ГОСТ 23118-2019.</p>
-            <ul class="document-files">
-              <li><a href="../assets/docs-production-certificate.pdf">Сертификат продукции собственного производства <span>PDF</span></a></li><li><a href="../assets/docs-production-appendix-1.pdf">Приложение с перечнем продукции, лист 1 <span>PDF</span></a></li><li><a href="../assets/docs-production-appendix-2.pdf">Приложение с перечнем продукции, лист 2 <span>PDF</span></a></li><li><a href="../assets/docs-conformity.pdf">Сертификат соответствия на стальные конструкции <span>PDF</span></a></li>
-            </ul>
-          </article>
+        <div class="certificate-grid">
+          <article class="certificate-card">
+    <a class="certificate-link" href="../assets/docs-registration.pdf">
+      <div class="document-preview certificate-preview"><img src="../assets/docs-registration.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="certificate-copy">
+        <h3>Свидетельство о государственной регистрации</h3>
+        <p class="certificate-owner">ООО «ГС Ритейл»</p>
+        <p class="certificate-details">От 24 ноября 2020 г., регистрационный номер 692173236.</p>
+        <span class="certificate-action">Открыть PDF</span>
+      </div>
+    </a>
+  </article><article class="certificate-card">
+    <a class="certificate-link" href="../assets/docs-production-certificate.pdf">
+      <div class="document-preview certificate-preview"><img src="../assets/docs-production-certificate.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="certificate-copy">
+        <h3>Сертификат продукции собственного производства</h3>
+        <p class="certificate-owner">ООО «Родаймес Плюс»</p>
+        <p class="certificate-details">№ BYPR4109063801.</p>
+        <span class="certificate-action">Открыть PDF</span>
+      </div>
+    </a>
+    <div class="certificate-attachments">
+      <h4>Приложения к сертификату</h4>
+      <ul class="document-files">
+        <li><a href="../assets/docs-production-appendix-1.pdf">Приложение с перечнем продукции, лист 1 <span>PDF</span></a></li><li><a href="../assets/docs-production-appendix-2.pdf">Приложение с перечнем продукции, лист 2 <span>PDF</span></a></li>
+      </ul>
+    </div>
+  </article><article class="certificate-card">
+    <a class="certificate-link" href="../assets/docs-conformity.pdf">
+      <div class="document-preview certificate-preview"><img src="../assets/docs-conformity.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="certificate-copy">
+        <h3>Сертификат соответствия на стальные конструкции</h3>
+        <p class="certificate-owner">ООО «Родаймес Плюс»</p>
+        <p class="certificate-details">ГОСТ 23118-2019.</p>
+        <span class="certificate-action">Открыть PDF</span>
+      </div>
+    </a>
+  </article>
         </div>
       </section>
-      <section id="reviews" aria-labelledby="review-title">
+      <section class="documents-section reviews-section" id="reviews" aria-labelledby="review-title" tabindex="-1">
         <h2 id="review-title">Отзывы заказчиков</h2>
+        <p class="documents-section-note">Выдержки из писем о поставках и монтаже.</p>
         <div class="review-grid">
           <figure class="review-card">
-            <blockquote><p>Особенно хотелось бы отметить высокое качество продукции, которое зарекомендовало себя с лучшей стороны и имеет все необходимые документы.</p></blockquote>
             <figcaption><strong>ООО «ПромПанельСтрой»</strong><span>Поставка ангара</span></figcaption>
+            <blockquote><p>Особенно хотелось бы отметить высокое качество продукции, которое зарекомендовало себя с лучшей стороны и имеет все необходимые документы.</p></blockquote>
           </figure><figure class="review-card">
-            <blockquote><p>Все работы выполнены качественно и в срок.</p></blockquote>
             <figcaption><strong>УП «Табак»</strong><span>Три каркасно-тентовых склада</span></figcaption>
+            <blockquote><p>Все работы выполнены качественно и в срок.</p></blockquote>
           </figure><figure class="review-card">
-            <blockquote><p>Компания «ГС Ритейл» выполнила свои работы качественно и в срок, в соответствии с договорными обязательствами.</p></blockquote>
             <figcaption><strong>ООО «ЭнергоСталь»</strong><span>Установка трёх металлических навесов</span></figcaption>
+            <blockquote><p>Компания «ГС Ритейл» выполнила свои работы качественно и в срок, в соответствии с договорными обязательствами.</p></blockquote>
           </figure><figure class="review-card">
-            <blockquote><p>Мы без сомнения можем рекомендовать компанию ООО «ГС Ритейл» как ответственного партнера и поставщика.</p></blockquote>
             <figcaption><strong>РУП «Минская фармация»</strong><span>Навес над погрузочно-разгрузочной рампой</span></figcaption>
+            <blockquote><p>Мы без сомнения можем рекомендовать компанию ООО «ГС Ритейл» как ответственного партнера и поставщика.</p></blockquote>
           </figure><figure class="review-card" id="review-kletsk">
-            <blockquote><p>За время проведения работ ООО «ГС Ритейл» проявило себя как высокопрофессиональная организация, оперативно и качественно решающая поставленные задачи.</p></blockquote>
             <figcaption><strong>ГЛХУ «Клецкий лесхоз»</strong><span>Поставка и установка навеса</span></figcaption>
+            <blockquote><p>За время проведения работ ООО «ГС Ритейл» проявило себя как высокопрофессиональная организация, оперативно и качественно решающая поставленные задачи.</p></blockquote>
           </figure>
         </div>
       </section>
-      <section class="engineering-panel" id="supplies" aria-labelledby="supplies-title">
-        <h2 id="supplies-title">Примеры поставок и работ</h2>
-        <p>Из перечня ООО «ГС Ритейл» за 2022–2026 гг.</p>
-        <dl class="supply-list">
-          <div><dt>Торгово-выставочный центр, 2 000 м²</dt><dd>Марьина Горка, 2023</dd></div><div><dt>Поставка металлоконструкций для реконструкции автобусного завода МАЗ</dt><dd>Минск, 2025</dd></div><div><dt>Монтаж тентового покрытия на специализированном складе</dt><dd>Минск, 2025</dd></div><div><dt>Три каркасно-тентовых склада для ГТФ «Неман»</dt><dd>Гродно, 2025</dd></div><div><dt>Сборно-разборный металлический склад готовой продукции</dt><dd>18 × 90 м, 2026</dd></div><div><dt>Монтаж каркасно-тентовой конструкции для МТФ «Литвица»</dt><dd>18 × 60 м, 2026</dd></div>
-        </dl>
+      <section class="documents-section" id="supplies" aria-labelledby="supplies-title" tabindex="-1">
+        <h2 id="supplies-title">Примеры работ и поставок</h2>
+        <p class="documents-section-note">Из перечня ООО «ГС Ритейл» за 2022–2026 гг.</p>
+        <ul class="supply-list">
+          <li><h3>Торгово-выставочный центр, 2 000 м²</h3><p>Марьина Горка, 2023</p></li><li><h3>Поставка металлоконструкций для реконструкции автобусного завода МАЗ</h3><p>Минск, 2025</p></li><li><h3>Монтаж тентового покрытия на специализированном складе</h3><p>Минск, 2025</p></li><li><h3>Три каркасно-тентовых склада для ГТФ «Неман»</h3><p>Гродно, 2025</p></li><li><h3>Сборно-разборный металлический склад готовой продукции</h3><p>18 × 90 м, 2026</p></li><li><h3>Монтаж каркасно-тентовой конструкции для МТФ «Литвица»</h3><p>18 × 60 м, 2026</p></li>
+        </ul>
       </section>
     </div>
   </main>
