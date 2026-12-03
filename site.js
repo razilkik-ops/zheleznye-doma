@@ -191,8 +191,12 @@ if (quoteDialog && typeof quoteDialog.showModal === "function") {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       opener = button;
-      quoteDialog.showModal();
       const form = quoteDialog.querySelector("form");
+      if (form.classList.contains("is-sent")) {
+        form.classList.remove("is-sent");
+        form.querySelector("[data-quote-status]").textContent = "";
+      }
+      quoteDialog.showModal();
       (form.elements.type.value ? form.elements.dimensions : form.elements.type).focus();
     });
   }
@@ -225,11 +229,17 @@ for (const quoteForm of document.querySelectorAll("[data-quote-form]")) {
 
     if (submit.disabled) return;
     const label = type.selectedOptions[0].text;
-    if (!quoteForm.hasAttribute("action")) {
+    if (quoteForm.dataset.telegram) {
       const chat = new URL(quoteForm.dataset.telegram);
       chat.searchParams.set("text", ["Заявка на расчёт стоимости", "Тип объекта: " + label,
         "Размеры: " + dimensions.value.trim(), "Телефон: " + phone.value.trim()].join("\n"));
       window.location.assign(chat.href);
+      return;
+    }
+    if (!quoteForm.hasAttribute("action")) {
+      const notice = quoteForm.querySelector("[data-quote-unavailable]");
+      notice.hidden = false;
+      notice.focus({ preventScroll: true });
       return;
     }
 
@@ -243,7 +253,13 @@ for (const quoteForm of document.querySelectorAll("[data-quote-form]")) {
       });
       if (!response.ok || (await response.json()).ok !== true) throw new Error("Unconfirmed submission");
       quoteForm.reset();
-      status.textContent = "Заявка отправлена. Мы свяжемся с вами по указанному телефону.";
+      if (quoteDialog?.contains(quoteForm)) {
+        quoteForm.classList.add("is-sent");
+        status.textContent = "Мы свяжемся с вами в ближайшее время.";
+        if (quoteDialog.open) status.focus({ preventScroll: true });
+      } else {
+        status.textContent = "Заявка отправлена. Мы свяжемся с вами по указанному телефону.";
+      }
     } catch {
       status.textContent = "Не удалось подтвердить отправку. Попробуйте позже или свяжитесь с нами по телефону.";
     } finally {

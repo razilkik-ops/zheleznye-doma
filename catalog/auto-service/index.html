@@ -8,8 +8,8 @@
   <meta name="description" content="Здания для автосервиса с удобным въездом и планировкой под рабочие посты.">
   <link rel="icon" type="image/png" href="../../assets/favicon.png">
   <link rel="preload" href="../../assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=9d1f64489693">
-  <script type="module" src="../../site.js?v=4fddf51949fa"></script>
+  <link rel="stylesheet" href="../../styles.css?v=2a2ca679ca97">
+  <script type="module" src="../../site.js?v=0d83274a3349"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
@@ -262,7 +262,7 @@
       <h2 id="modal-quote-title">Рассчитать стоимость</h2>
       <button type="button" class="gallery-button" data-quote-close aria-label="Закрыть форму"><img src="../../assets/close-icon.svg" alt="" width="20" height="20"></button>
     </div>
-    <form class="quote-form" method="post" data-quote-form data-telegram="https://t.me/+375447787422" >
+    <form class="quote-form" method="post" data-quote-form>
       <div class="quote-row">
         <label for="modal-type">Тип объекта</label>
         <select id="modal-type" name="type" required>
@@ -279,10 +279,9 @@
         <label for="modal-phone">Телефон</label>
         <input id="modal-phone" name="phone" type="tel" autocomplete="tel" required maxlength="24" placeholder="+375 (__) ___-__-__">
       </div>
-      <button class="button quote-submit" type="submit" disabled>Продолжить в Telegram</button>
-      <p class="quote-note">Проверьте и отправьте готовое сообщение в чате компании.</p>
-      <p class="quote-status" data-quote-status role="status"></p>
-      <noscript><a class="text-link" href="https://t.me/+375447787422">Написать в Telegram</a></noscript>
+      <button class="button quote-submit" type="submit" disabled>Отправить заявку</button>
+      <p class="quote-status" data-quote-status role="status" tabindex="-1"></p><p class="quote-note" data-quote-unavailable tabindex="-1" hidden>Онлайн-отправка пока недоступна. Позвоните нам по номеру <a class="text-link" href="tel:+375297093706">+375 29 709-37-06</a>.</p>
+      <noscript><a class="text-link" href="tel:+375297093706">Позвонить для расчёта</a></noscript>
     </form>
   </dialog></main>
     <footer class="site-footer">
