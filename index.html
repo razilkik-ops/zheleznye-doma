@@ -8,7 +8,7 @@
   <meta name="description" content="Проектируем и строим быстровозводимые здания под ключ. Изготавливаем металлоконструкции на собственном производстве.">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="preload" href="./assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=140e576e0722">
+  <link rel="stylesheet" href="./styles.css?v=fd28aaae192b">
   <script type="module" src="./site.js?v=f39a64387366"></script>
 </head>
 <body>
@@ -322,28 +322,60 @@
           </div>
         </a>
       </li>
-      <li class="document-slide document-slide-text">
-        <a href="./documents/#reviews">
+    </ul>
+  </section>
+      <section class="review-slider" id="reviews" aria-labelledby="home-reviews-title" data-slider data-lightbox-gallery>
+    <div class="section-header document-slider-header">
+      <h2 id="home-reviews-title">Отзывы заказчиков</h2>
+      <div class="slider-controls" role="group" aria-label="Листать отзывы" hidden>
+    <button type="button" class="gallery-button gallery-button-back" aria-label="Предыдущий отзыв" data-slide-back aria-controls="review-track"><img src="./assets/chevron-down.png" alt="" width="16" height="16"></button>
+    <button type="button" class="gallery-button gallery-button-forward" aria-label="Следующий отзыв" data-slide-forward aria-controls="review-track"><img src="./assets/chevron-down.png" alt="" width="16" height="16"></button>
+  </div>
+    </div>
+    <ul class="slider-track review-track" id="review-track" data-slider-track tabindex="0" aria-labelledby="home-reviews-title">
+      <li class="review-slide">
+        <a href="./assets/review-prompanelstroy.webp" data-lightbox-caption="ООО «ПромПанельСтрой» — Поставка ангара" aria-label="Увеличить отзыв: ООО «ПромПанельСтрой». Поставка ангара.">
+          <div class="review-sheet"><img src="./assets/review-prompanelstroy.webp" alt="Письмо с отзывом ООО «ПромПанельСтрой»" loading="lazy" decoding="async"></div>
           <div class="document-caption">
-            <h3>Отзывы заказчиков</h3>
-            <p>Подписанные письма о поставках и монтаже</p>
-            <span>Смотреть отзывы</span>
+            <h3>ООО «ПромПанельСтрой»</h3>
+            <p>Поставка ангара</p>
+            <span>Увеличить письмо</span>
           </div>
         </a>
-      </li><li class="document-slide document-slide-text">
-        <a href="./documents/#review-kletsk">
+      </li><li class="review-slide">
+        <a href="./assets/review-tabak.webp" data-lightbox-caption="УП «Табак» — Три каркасно-тентовых склада" aria-label="Увеличить отзыв: УП «Табак». Три каркасно-тентовых склада.">
+          <div class="review-sheet"><img src="./assets/review-tabak.webp" alt="Письмо с отзывом УП «Табак»" loading="lazy" decoding="async"></div>
           <div class="document-caption">
-            <h3>Отзыв Клецкого лесхоза</h3>
-            <p>Поставка и установка металлического навеса</p>
-            <span>Читать отзыв</span>
+            <h3>УП «Табак»</h3>
+            <p>Три каркасно-тентовых склада</p>
+            <span>Увеличить письмо</span>
           </div>
         </a>
-      </li><li class="document-slide document-slide-text">
-        <a href="./documents/#supplies">
+      </li><li class="review-slide">
+        <a href="./assets/review-energostal.webp" data-lightbox-caption="ООО «ЭнергоСталь» — Установка трёх металлических навесов" aria-label="Увеличить отзыв: ООО «ЭнергоСталь». Установка трёх металлических навесов.">
+          <div class="review-sheet"><img src="./assets/review-energostal.webp" alt="Письмо с отзывом ООО «ЭнергоСталь»" loading="lazy" decoding="async"></div>
           <div class="document-caption">
-            <h3>Список поставок</h3>
-            <p>Примеры выполненных работ за 2022–2026 гг.</p>
-            <span>Смотреть работы</span>
+            <h3>ООО «ЭнергоСталь»</h3>
+            <p>Установка трёх металлических навесов</p>
+            <span>Увеличить письмо</span>
+          </div>
+        </a>
+      </li><li class="review-slide">
+        <a href="./assets/review-minsk-pharmacy.webp" data-lightbox-caption="РУП «Минская фармация» — Навес над погрузочно-разгрузочной рампой" aria-label="Увеличить отзыв: РУП «Минская фармация». Навес над погрузочно-разгрузочной рампой.">
+          <div class="review-sheet"><img src="./assets/review-minsk-pharmacy.webp" alt="Письмо с отзывом РУП «Минская фармация»" loading="lazy" decoding="async"></div>
+          <div class="document-caption">
+            <h3>РУП «Минская фармация»</h3>
+            <p>Навес над погрузочно-разгрузочной рампой</p>
+            <span>Увеличить письмо</span>
+          </div>
+        </a>
+      </li><li class="review-slide">
+        <a href="./assets/review-kletsk.webp" data-lightbox-caption="ГЛХУ «Клецкий лесхоз» — Поставка и установка навеса" aria-label="Увеличить отзыв: ГЛХУ «Клецкий лесхоз». Поставка и установка навеса.">
+          <div class="review-sheet"><img src="./assets/review-kletsk.webp" alt="Письмо с отзывом ГЛХУ «Клецкий лесхоз»" loading="lazy" decoding="async"></div>
+          <div class="document-caption">
+            <h3>ГЛХУ «Клецкий лесхоз»</h3>
+            <p>Поставка и установка навеса</p>
+            <span>Увеличить письмо</span>
           </div>
         </a>
       </li>
@@ -358,7 +390,17 @@
   <iframe class="location-map" src="https://www.openstreetmap.org/export/embed.html?bbox=27.6775%2C53.8565%2C27.6940%2C53.8635&amp;layer=mapnik&amp;marker=53.859987%2C27.685682" title="Карта района деревни Большое Стиклево, дом 40/2" loading="lazy" referrerpolicy="no-referrer"></iframe>
 </section>
 
-    </div></main>
+    </div><dialog class="photo-lightbox" data-lightbox aria-label="Просмотр изображения">
+    <div class="lightbox-toolbar">
+      <p class="lightbox-status" data-lightbox-status aria-live="polite"></p>
+      <button type="button" class="gallery-button lightbox-close" data-lightbox-close aria-label="Закрыть изображение" autofocus><img src="./assets/close-icon.svg" alt="" width="20" height="20"></button>
+    </div>
+    <div class="lightbox-stage" data-lightbox-stage>
+      <button type="button" class="gallery-button gallery-button-back" aria-label="Предыдущее изображение" data-slide-back><img src="./assets/chevron-down.png" alt="" width="16" height="16"></button>
+      <img class="lightbox-image" alt="" draggable="false">
+      <button type="button" class="gallery-button gallery-button-forward" aria-label="Следующее изображение" data-slide-forward><img src="./assets/chevron-down.png" alt="" width="16" height="16"></button>
+    </div>
+  </dialog></main>
     <footer class="site-footer">
   <div class="footer-contact">
     <a class="brand-mark" href="./" aria-label="Металлоконструкции — главная">
