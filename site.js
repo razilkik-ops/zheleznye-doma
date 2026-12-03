@@ -34,9 +34,14 @@ mobile.addEventListener("change", updateMenu);
 document.documentElement.classList.add("enhanced");
 updateMenu();
 
+function categoryFromQuery(parameter) {
+  const slug = new URLSearchParams(window.location.search).get(parameter);
+  return slug === "hangars" ? "fabric-structures" : slug;
+}
+
 const catalog = document.querySelector("[data-catalog]");
 if (catalog) {
-  const legacyCategory = new URLSearchParams(window.location.search).get("category");
+  const legacyCategory = categoryFromQuery("category");
   const categoryLink = [...catalog.querySelectorAll("[data-category]")]
     .find(link => link.dataset.category === legacyCategory);
   if (categoryLink) window.location.replace(categoryLink.href);
@@ -164,7 +169,7 @@ if (quoteForm) {
   const phone = quoteForm.elements.namedItem("phone");
   const dimensions = quoteForm.elements.namedItem("dimensions");
   const status = quoteForm.querySelector("[data-quote-status]");
-  const requestedType = new URLSearchParams(window.location.search).get("type");
+  const requestedType = categoryFromQuery("type");
   if (requestedType && [...type.options].some(option => option.value === requestedType)) {
     type.value = requestedType;
   }

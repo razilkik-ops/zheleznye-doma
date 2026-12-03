@@ -8,8 +8,8 @@
   <meta name="description" content="Проектируем и строим быстровозводимые здания под ключ. Изготавливаем металлоконструкции на собственном производстве.">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="preload" href="./assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=3726856eac75">
-  <script type="module" src="./site.js?v=0bccef2dfda6"></script>
+  <link rel="stylesheet" href="./styles.css?v=140e576e0722">
+  <script type="module" src="./site.js?v=f39a64387366"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
@@ -23,6 +23,7 @@
         <a href="./catalog/">Каталог</a>
   <a href="./services/">Услуги</a>
   <a href="./projects/">Проекты</a>
+  <a href="./production/">Производство</a>
   <a href="./documents/">Документы</a>
   <a href="./contacts/">Контакты</a>
     </nav>
@@ -70,9 +71,9 @@
           <h3 class="category-caption">Склады</h3>
         </a>
       </li><li class="category-card">
-        <a href="./catalog/hangars/" data-category="hangars">
-          <img src="./assets/catalog-hangars-visualization.webp?v=2" alt="" loading="lazy" decoding="async">
-          <h3 class="category-caption">Ангары</h3>
+        <a href="./catalog/fabric-structures/" data-category="fabric-structures">
+          <img src="./assets/catalog-fabric-structures-visualization.webp?v=2" alt="" loading="lazy" decoding="async">
+          <h3 class="category-caption">Каркасно-тентовые конструкции</h3>
         </a>
       </li><li class="category-card">
         <a href="./catalog/shops/" data-category="shops">
@@ -81,7 +82,7 @@
         </a>
       </li><li class="category-card">
         <a href="./catalog/cafes/" data-category="cafes">
-          <img src="./assets/catalog-cafes-visualization.webp?v=2" alt="" loading="lazy" decoding="async">
+          <img src="./assets/concept-cafe-barn-evening.webp" alt="" loading="lazy" decoding="async">
           <h3 class="category-caption">Бары, кафе, рестораны и барнхаусы</h3>
         </a>
       </li><li class="category-card">
@@ -123,11 +124,6 @@
         <a href="./catalog/profiled-sheet/" data-category="profiled-sheet">
           <img src="./assets/catalog-profiled-sheet-visualization.webp?v=2" alt="" loading="lazy" decoding="async">
           <h3 class="category-caption">Здания из профлиста</h3>
-        </a>
-      </li><li class="category-card">
-        <a href="./catalog/fabric-structures/" data-category="fabric-structures">
-          <img src="./assets/catalog-fabric-structures-visualization.webp?v=2" alt="" loading="lazy" decoding="async">
-          <h3 class="category-caption">Каркасно-тентовые конструкции</h3>
         </a>
       </li><li class="category-card">
         <a href="./catalog/canopies/" data-category="canopies">
@@ -223,6 +219,7 @@
       <h3>Доставка и монтаж</h3><p>Доставляем комплект, собираем каркас и передаём документы по выполненным работам.</p>
     </li>
   </ol>
+    <a class="text-link production-link" href="./production/">Фото и видео производства</a>
   </section>
       <section aria-labelledby="projects-title">
     <div class="section-header">
@@ -238,7 +235,7 @@
         <h3>Цех</h3>
       </a></article><article class="project-card"><a href="./projects/#hangar">
         <img src="./assets/object-hangar-blue.webp" alt="Стальной арочный ангар с синим тентовым покрытием" loading="lazy" decoding="async">
-        <h3>Ангар</h3>
+        <h3>Каркасно-тентовая конструкция</h3>
       </a></article>
     </div>
   </section>
@@ -249,7 +246,7 @@
         <label for="building-type">Тип объекта</label>
         <select id="building-type" name="type" required>
           <option value="">Выберите тип</option>
-          <option value="warehouses">Склад</option><option value="hangars">Ангар</option><option value="shops">Магазин</option><option value="cafes">Бар, кафе, ресторан или барнхаус</option><option value="workshops">Производственный цех</option><option value="auto-service">СТО</option><option value="garages">Гараж</option><option value="agriculture">Сельскохозяйственное здание</option><option value="grain-storage">Зернохранилище</option><option value="steel-structures">Металлоконструкция</option><option value="sandwich-panels">Здание из сэндвич-панелей</option><option value="profiled-sheet">Здание из профлиста</option><option value="fabric-structures">Каркасно-тентовая конструкция</option><option value="canopies">Козырёк или навес</option>
+          <option value="warehouses">Склад</option><option value="fabric-structures">Каркасно-тентовая конструкция</option><option value="shops">Магазин</option><option value="cafes">Бар, кафе, ресторан или барнхаус</option><option value="workshops">Производственный цех</option><option value="auto-service">СТО</option><option value="garages">Гараж</option><option value="agriculture">Сельскохозяйственное здание</option><option value="grain-storage">Зернохранилище</option><option value="steel-structures">Металлоконструкция</option><option value="sandwich-panels">Здание из сэндвич-панелей</option><option value="profiled-sheet">Здание из профлиста</option><option value="canopies">Козырёк или навес</option>
           <option value="other">Другое</option>
         </select>
       </div>
@@ -329,8 +326,8 @@
         <a href="./documents/#reviews">
           <div class="document-caption">
             <h3>Отзывы заказчиков</h3>
-            <p>Письма о поставке ангаров и монтаже конструкций</p>
-            <span>Читать отзывы</span>
+            <p>Подписанные письма о поставках и монтаже</p>
+            <span>Смотреть отзывы</span>
           </div>
         </a>
       </li><li class="document-slide document-slide-text">
@@ -380,6 +377,7 @@
       <a href="./catalog/">Каталог</a>
   <a href="./services/">Услуги</a>
   <a href="./projects/">Проекты</a>
+  <a href="./production/">Производство</a>
   <a href="./documents/">Документы</a>
   <a href="./contacts/">Контакты</a>
   </nav>

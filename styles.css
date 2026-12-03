@@ -514,6 +514,12 @@ h2 {
 .production-panel { background: #172a83; color: #fff; }
 .production-panel h2 { max-width: 51rem; text-wrap: balance; }
 .production-panel > p, .production-panel .work-steps p { color: #e2e8ff; }
+.production-panel .production-link { display: inline-block; margin-top: 1.15rem; color: #fff; }
+.production-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--gap); }
+.production-videos figure { display: grid; justify-items: center; gap: .75rem; margin: 0; padding: 1rem; border-radius: var(--panel-radius); background: #e8ecf7; }
+.production-videos video { display: block; width: min(100%, 17rem); height: auto; aspect-ratio: 9 / 16; border-radius: .7rem; background: #101523; }
+.production-videos figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem .8rem; width: min(100%, 17rem); }
+.production-videos figcaption span { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .work-steps-production { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .work-steps-production li {
   display: grid;
@@ -638,6 +644,8 @@ h2 {
 .media-track a { display: block; cursor: zoom-in; }
 .media-track a:focus-visible { outline-offset: -4px; }
 .media-track img { width: 100%; height: clamp(14rem, 43vw, 34rem); object-fit: contain; }
+.shops-photos .media-track li:nth-child(-n + 3) img { object-fit: cover; object-position: center 53%; }
+.media-caption { padding: .65rem .85rem; color: var(--ink-muted); font-size: .9rem; }
 .media-toolbar, .media-navigation { display: flex; align-items: center; gap: .75rem; }
 .media-toolbar { margin-top: .6rem; }
 .media-navigation { margin-inline-start: auto; }
@@ -695,6 +703,9 @@ html:has(.photo-lightbox[open]) { overflow: hidden; }
 .review-card figcaption { display: grid; gap: .2rem; }
 .review-card figcaption strong { font-size: 1.12rem; }
 .review-card figcaption span { font-size: .95rem; }
+.review-letter { display: grid; gap: .65rem; }
+.review-letter .document-preview { height: clamp(12rem, 20vw, 17rem); border-radius: .6rem; }
+.review-letter:hover .certificate-action { text-decoration: underline; }
 .supply-list { margin: clamp(1.05rem, 2vw, 1.45rem) 0 0; padding: 0; list-style: none; }
 .supply-list li { display: grid; align-content: start; gap: .55rem; padding: clamp(.9rem, 2vw, 1.45rem); border: 1px solid #dfe5fb; border-radius: 1rem; background: #f7f8ff; }
 .supply-list p { color: var(--ink-muted); line-height: 1.4; }
