@@ -123,15 +123,14 @@ if (lightbox && typeof lightbox.showModal === "function") {
   }
 
   for (const gallery of document.querySelectorAll("[data-lightbox-gallery]")) {
-    const links = [...gallery.querySelectorAll("[data-lightbox-caption]")];
     gallery.addEventListener("click", event => {
       const link = event.target.closest("[data-lightbox-caption]");
       if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
       event.preventDefault();
       opener = link;
-      items = links;
-      show(links.indexOf(link));
+      items = [...gallery.querySelectorAll("[data-lightbox-caption]")].filter(item => !item.closest("[hidden]"));
+      show(items.indexOf(link));
       lightbox.showModal();
     });
   }
@@ -166,21 +165,56 @@ if (lightbox && typeof lightbox.showModal === "function") {
   stage.addEventListener("pointercancel", () => { swipe = undefined; });
 }
 
-const quoteForm = document.querySelector("[data-quote-form]");
-if (quoteForm) {
+const portfolioFilter = document.querySelector("[data-portfolio-filter]");
+if (portfolioFilter) {
+  const filter = portfolioFilter.querySelector("select");
+  const tiles = document.querySelectorAll("[data-photo-types]");
+  const count = portfolioFilter.querySelector("[role=status]");
+  function filterPhotos() {
+    let visible = 0;
+    for (const tile of tiles) {
+      tile.hidden = Boolean(filter.value) && !tile.dataset.photoTypes.split(" ").includes(filter.value);
+      if (!tile.hidden) visible++;
+    }
+    count.textContent = "Фотографий: " + visible;
+  }
+  filter.addEventListener("change", filterPhotos);
+  portfolioFilter.hidden = false;
+  filterPhotos();
+}
+
+const quoteDialog = document.querySelector("#quote-dialog");
+if (quoteDialog && typeof quoteDialog.showModal === "function") {
+  let opener;
+  for (const button of document.querySelectorAll("[data-open-quote]")) {
+    button.addEventListener("click", event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = button;
+      quoteDialog.showModal();
+      const form = quoteDialog.querySelector("form");
+      (form.elements.type.value ? form.elements.dimensions : form.elements.type).focus();
+    });
+  }
+  quoteDialog.querySelector("[data-quote-close]").addEventListener("click", () => quoteDialog.close());
+  quoteDialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
+}
+
+for (const quoteForm of document.querySelectorAll("[data-quote-form]")) {
   const type = quoteForm.elements.namedItem("type");
   const phone = quoteForm.elements.namedItem("phone");
   const dimensions = quoteForm.elements.namedItem("dimensions");
   const status = quoteForm.querySelector("[data-quote-status]");
   const requestedType = categoryFromQuery("type");
-  if (requestedType && [...type.options].some(option => option.value === requestedType)) {
+  if (!type.value && requestedType && [...type.options].some(option => option.value === requestedType)) {
     type.value = requestedType;
   }
-  quoteForm.querySelector('button[type="submit"]').disabled = false;
+  const submit = quoteForm.querySelector('button[type="submit"]');
+  submit.disabled = false;
 
   phone.addEventListener("input", () => phone.setCustomValidity(""));
   dimensions.addEventListener("input", () => dimensions.setCustomValidity(""));
-  quoteForm.addEventListener("submit", event => {
+  quoteForm.addEventListener("submit", async event => {
     event.preventDefault();
     const length = phone.value.replace(/\D/g, "").length;
     if (length < 7 || length > 15 || !/^[+\d()\s.-]+$/.test(phone.value)) {
@@ -189,20 +223,31 @@ if (quoteForm) {
     if (!dimensions.value.trim()) dimensions.setCustomValidity("Укажите размеры здания.");
     if (!quoteForm.reportValidity()) return;
 
-    const contents = [
-      "Металлоконструкции. Черновик заявки на расчёт",
-      "Тип объекта: " + type.selectedOptions[0].text,
-      "Размеры: " + dimensions.value.trim(),
-      "Телефон: " + phone.value.trim()
-    ].join("\n");
-    const url = URL.createObjectURL(new Blob([contents], { type: "text/plain;charset=utf-8" }));
-    const download = document.createElement("a");
-    download.href = url;
-    download.download = "zayavka-metallokonstruktsii.txt";
-    document.body.append(download);
-    download.click();
-    download.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    status.textContent = "Черновик готов.";
+    if (submit.disabled) return;
+    const label = type.selectedOptions[0].text;
+    if (!quoteForm.hasAttribute("action")) {
+      const chat = new URL(quoteForm.dataset.telegram);
+      chat.searchParams.set("text", ["Заявка на расчёт стоимости", "Тип объекта: " + label,
+        "Размеры: " + dimensions.value.trim(), "Телефон: " + phone.value.trim()].join("\n"));
+      window.location.assign(chat.href);
+      return;
+    }
+
+    submit.disabled = true;
+    status.textContent = "Отправляем заявку…";
+    const data = new FormData(quoteForm);
+    data.set("object", label);
+    try {
+      const response = await fetch(quoteForm.action, {
+        method: "POST", body: data, headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000)
+      });
+      if (!response.ok || (await response.json()).ok !== true) throw new Error("Unconfirmed submission");
+      quoteForm.reset();
+      status.textContent = "Заявка отправлена. Мы свяжемся с вами по указанному телефону.";
+    } catch {
+      status.textContent = "Не удалось подтвердить отправку. Попробуйте позже или свяжитесь с нами по телефону.";
+    } finally {
+      submit.disabled = false;
+    }
   });
 }

@@ -8,8 +8,8 @@
   <meta name="description" content="Телефоны, электронная почта, Telegram и реквизиты ООО «ГС Ритейл».">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="preload" href="../assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=fd28aaae192b">
-  <script type="module" src="../site.js?v=7bcb59df64c0"></script>
+  <link rel="stylesheet" href="../styles.css?v=9d1f64489693">
+  <script type="module" src="../site.js?v=4fddf51949fa"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
@@ -80,27 +80,27 @@
 
       <section class="quote-panel" id="quote" aria-labelledby="quote-title">
     <h2 id="quote-title">Рассчитаем стоимость вашего здания</h2>
-    <form class="quote-form" method="post" data-quote-form aria-describedby="quote-note">
+    <form class="quote-form" method="post" data-quote-form data-telegram="https://t.me/+375447787422" >
       <div class="quote-row">
-        <label for="building-type">Тип объекта</label>
-        <select id="building-type" name="type" required>
+        <label for="inline-type">Тип объекта</label>
+        <select id="inline-type" name="type" required>
           <option value="">Выберите тип</option>
           <option value="warehouses">Склад</option><option value="fabric-structures">Каркасно-тентовая конструкция</option><option value="shops">Магазин</option><option value="cafes">Бар, кафе, ресторан или барнхаус</option><option value="workshops">Производственный цех</option><option value="auto-service">СТО</option><option value="garages">Гараж</option><option value="agriculture">Сельскохозяйственное здание</option><option value="grain-storage">Зернохранилище</option><option value="steel-structures">Металлоконструкция</option><option value="sandwich-panels">Здание из сэндвич-панелей</option><option value="profiled-sheet">Здание из профлиста</option><option value="canopies">Козырёк или навес</option>
           <option value="other">Другое</option>
         </select>
       </div>
       <div class="quote-row">
-        <label for="dimensions">Размеры</label>
-        <input id="dimensions" name="dimensions" required maxlength="120" placeholder="Например, 24 × 36 × 6 м">
+        <label for="inline-dimensions">Размеры</label>
+        <input id="inline-dimensions" name="dimensions" required maxlength="120" placeholder="Например, 24 × 36 × 6 м">
       </div>
       <div class="quote-row">
-        <label for="phone">Телефон</label>
-        <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="24" placeholder="+375 (__) ___-__-__">
+        <label for="inline-phone">Телефон</label>
+        <input id="inline-phone" name="phone" type="tel" autocomplete="tel" required maxlength="24" placeholder="+375 (__) ___-__-__">
       </div>
-      <button class="button quote-submit" type="submit" disabled>Подготовить заявку</button>
-      <p class="quote-note" id="quote-note">Черновик заявки скачается в виде файла.</p>
+      <button class="button quote-submit" type="submit" disabled>Продолжить в Telegram</button>
+      <p class="quote-note">Проверьте и отправьте готовое сообщение в чате компании.</p>
       <p class="quote-status" data-quote-status role="status"></p>
-      <noscript><p class="quote-note">Для подготовки черновика включите JavaScript.</p></noscript>
+      <noscript><a class="text-link" href="https://t.me/+375447787422">Написать в Telegram</a></noscript>
     </form>
   </section>
     </div></main>

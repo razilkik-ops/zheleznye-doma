@@ -734,6 +734,38 @@ html:has(.photo-lightbox[open]) { overflow: hidden; }
 .supply-list li { display: grid; align-content: start; gap: .55rem; padding: clamp(.9rem, 2vw, 1.45rem); border: 1px solid #dfe5fb; border-radius: 1rem; background: #f7f8ff; }
 .supply-list p { color: var(--ink-muted); line-height: 1.4; }
 
+.review-pdf { justify-self: start; color: var(--blue); font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+.portfolio-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; margin-block: 1.25rem 1.5rem; }
+.portfolio-filter label { font-weight: 750; }
+.portfolio-filter select { max-width: 100%; padding: .6rem .8rem; border: 1px solid #cbd4f2; border-radius: .7rem; color: var(--ink); background: white; }
+.portfolio-filter span { color: var(--ink-muted); font-size: .9rem; }
+.objects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--gap); }
+.object-tile { margin: 0; min-width: 0; border: 1px solid #e0e5f8; border-radius: 1.1rem; overflow: hidden; background: #f8faff; }
+.object-tile > a { display: block; cursor: zoom-in; }
+.object-tile > a:focus-visible { outline-offset: -4px; }
+.object-tile img { aspect-ratio: 3 / 2; object-fit: cover; background: #e7ebf7; }
+.object-tile figcaption { display: grid; gap: .4rem; padding: .8rem 1rem 1rem; font-weight: 700; }
+.object-tile .text-link { justify-self: start; font-size: .85rem; }
+.quote-dialog {
+  width: min(30rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 2rem); margin: auto;
+  padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid #dfe4f8; border-radius: 1.6rem;
+  color: var(--ink); background: white; box-shadow: 0 1.5rem 5rem #09184342;
+}
+.quote-dialog::backdrop { background: #0c143ab8; }
+html:has(.quote-dialog[open]) { overflow: hidden; }
+.quote-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; margin-bottom: 1.35rem; }
+.quote-dialog-heading h2 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.25rem); }
+.quote-dialog-heading button { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; }
+.quote-dialog-heading button img { width: 1.15rem; }
+.quote-dialog .quote-form { gap: 1rem; border: 0; padding: 0; }
+.quote-dialog .quote-row { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+.quote-dialog .quote-row input, .quote-dialog .quote-row select { min-height: 2.9rem; background: #f7f8fd; color: var(--ink); border-color: #cbd4e9; }
+.quote-dialog .quote-row select { appearance: auto; }
+.quote-dialog .quote-row input::placeholder { color: #64708a; }
+.quote-dialog .quote-submit { background: var(--blue); color: white; }
+.quote-dialog .quote-note, .quote-dialog .quote-status { color: var(--ink-muted); }
+.quote-dialog .quote-submit:disabled { opacity: .7; }
+
 @media (max-width: 1020px) {
   .site-header-inner { padding-inline: .18rem; gap: 1rem; }
   .site-nav { gap: 1rem; }
