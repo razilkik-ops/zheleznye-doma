@@ -2,32 +2,32 @@ const mobile = window.matchMedia("(max-width: 760px)");
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".site-nav");
 
-function closeMenu() {
-  menuButton.setAttribute("aria-expanded", "false");
-  nav.classList.remove("is-open");
+function setMenuOpen(open) {
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+  nav.toggleAttribute("inert", mobile.matches && !open);
 }
 
 function updateMenu() {
   menuButton.hidden = !mobile.matches;
-  closeMenu();
+  setMenuOpen(false);
 }
 
 menuButton.addEventListener("click", () => {
-  if (menuButton.getAttribute("aria-expanded") === "true") {
-    closeMenu();
-    return;
-  }
-  menuButton.setAttribute("aria-expanded", "true");
-  nav.classList.add("is-open");
-  nav.querySelector("a")?.focus();
+  const open = menuButton.getAttribute("aria-expanded") === "false";
+  setMenuOpen(open);
+  if (open) nav.querySelector("a")?.focus({ preventScroll: true });
 });
-nav.addEventListener("click", event => {
-  if (event.target.closest("a")) closeMenu();
+document.addEventListener("click", event => {
+  if (menuButton.getAttribute("aria-expanded") === "true" && !menuButton.contains(event.target) &&
+      (!nav.contains(event.target) || event.target.closest("a"))) {
+    setMenuOpen(false);
+  }
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && nav.classList.contains("is-open")) {
-    closeMenu();
-    menuButton.focus();
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+    menuButton.focus({ preventScroll: true });
   }
 });
 mobile.addEventListener("change", updateMenu);
