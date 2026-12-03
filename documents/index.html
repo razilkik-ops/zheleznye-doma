@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="preload" href="../assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css?v=fd28aaae192b">
-  <script type="module" src="../site.js?v=f39a64387366"></script>
+  <script type="module" src="../site.js?v=7bcb59df64c0"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
@@ -105,7 +105,7 @@
       <section class="documents-section reviews-section" id="reviews" aria-labelledby="review-title" tabindex="-1">
         <h2 id="review-title">Отзывы заказчиков</h2>
         <a class="text-link" href="../assets/customer-review-letters.pdf">Открыть все подписанные письма (PDF)</a>
-        <div class="review-grid">
+        <div class="review-grid" data-lightbox-gallery>
           <figure class="review-card" id="review-prompanelstroy">
             <figcaption><strong>ООО «ПромПанельСтрой»</strong><span>Поставка ангара</span></figcaption>
             <a class="review-letter" href="../assets/customer-review-letters.pdf#page=1" aria-label="Открыть подписанное письмо ООО «ПромПанельСтрой» в PDF">
@@ -132,7 +132,10 @@
             </a>
           </figure><figure class="review-card" id="review-kletsk">
             <figcaption><strong>ГЛХУ «Клецкий лесхоз»</strong><span>Поставка и установка навеса</span></figcaption>
-            <blockquote><p>За время проведения работ ООО «ГС Ритейл» проявило себя как высокопрофессиональная организация, оперативно и качественно решающая поставленные задачи.</p></blockquote>
+            <a class="review-letter" href="../assets/review-kletsk.webp" aria-label="Увеличить отзыв: ГЛХУ «Клецкий лесхоз»" data-lightbox-caption="ГЛХУ «Клецкий лесхоз» — Поставка и установка навеса" data-lightbox-alt="За время проведения работ ООО «ГС Ритейл» проявило себя как высокопрофессиональная организация, оперативно и качественно решающая поставленные задачи.">
+              <div class="document-preview"><img src="../assets/review-kletsk.webp" alt="За время проведения работ ООО «ГС Ритейл» проявило себя как высокопрофессиональная организация, оперативно и качественно решающая поставленные задачи." loading="lazy" decoding="async"></div>
+              <span class="certificate-action">Увеличить письмо</span>
+            </a>
           </figure>
         </div>
       </section>
@@ -143,7 +146,17 @@
           <li><h3>Торгово-выставочный центр, 2 000 м²</h3><p>Марьина Горка, 2023</p></li><li><h3>Поставка металлоконструкций для реконструкции автобусного завода МАЗ</h3><p>Минск, 2025</p></li><li><h3>Монтаж тентового покрытия на специализированном складе</h3><p>Минск, 2025</p></li><li><h3>Три каркасно-тентовых склада для ГТФ «Неман»</h3><p>Гродно, 2025</p></li><li><h3>Сборно-разборный металлический склад готовой продукции</h3><p>18 × 90 м, 2026</p></li><li><h3>Монтаж каркасно-тентовой конструкции для МТФ «Литвица»</h3><p>18 × 60 м, 2026</p></li>
         </ul>
       </section>
+    </div><dialog class="photo-lightbox" data-lightbox aria-label="Просмотр изображения">
+    <div class="lightbox-toolbar">
+      <p class="lightbox-status" data-lightbox-status aria-live="polite"></p>
+      <button type="button" class="gallery-button lightbox-close" data-lightbox-close aria-label="Закрыть изображение" autofocus><img src="../assets/close-icon.svg" alt="" width="20" height="20"></button>
     </div>
+    <div class="lightbox-stage" data-lightbox-stage>
+      <button type="button" class="gallery-button gallery-button-back" aria-label="Предыдущее изображение" data-slide-back><img src="../assets/chevron-down.png" alt="" width="16" height="16"></button>
+      <img class="lightbox-image" alt="" draggable="false">
+      <button type="button" class="gallery-button gallery-button-forward" aria-label="Следующее изображение" data-slide-forward><img src="../assets/chevron-down.png" alt="" width="16" height="16"></button>
+    </div>
+  </dialog>
   </main>
     <footer class="site-footer">
   <div class="footer-contact">

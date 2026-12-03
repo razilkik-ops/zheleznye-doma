@@ -114,7 +114,10 @@ if (lightbox && typeof lightbox.showModal === "function") {
     selected = index;
     image.alt = item.dataset.lightboxAlt || item.dataset.lightboxCaption;
     image.src = item.href;
-    status.textContent = `${selected + 1} / ${items.length} · ${item.dataset.lightboxCaption}`;
+    const multiple = items.length > 1;
+    status.textContent = multiple ? `${selected + 1} / ${items.length} · ${item.dataset.lightboxCaption}` : item.dataset.lightboxCaption;
+    previous.hidden = !multiple;
+    next.hidden = !multiple;
     previous.setAttribute("aria-disabled", String(selected === 0));
     next.setAttribute("aria-disabled", String(selected === items.length - 1));
   }
