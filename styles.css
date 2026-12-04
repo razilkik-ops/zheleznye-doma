@@ -461,6 +461,12 @@ h2 {
 .service-details { display: grid; gap: var(--gap); }
 .service-details article { display: grid; grid-template-columns: minmax(0, 1fr) clamp(4rem, 8.5vw, 7rem); align-items: center; gap: clamp(.65rem, 1.2vw, 1.2rem); overflow-wrap: anywhere; }
 .service-details h2, .portfolio-card h2 { font-size: clamp(1.35rem, 2.8vw, 2rem); margin-bottom: .6rem; }
+.service-details p + p { margin-top: .75rem; }
+.building-guide { padding: var(--panel-padding); border-radius: var(--panel-radius); background: #f0f3ff; }
+.building-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); }
+.building-guide h3 { margin-bottom: .55rem; font-size: clamp(1.15rem, 1.8vw, 1.5rem); }
+.building-guide p { color: var(--ink-muted); line-height: 1.6; }
+.related-categories { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: 1.4rem; }
 .service-details article:target, .portfolio-card:target { border-color: #9dabff; box-shadow: 0 0 0 3px #223ecc15; }
 .portfolio-card { overflow: hidden; padding: 0; }
 .portfolio-card > div { padding: 1rem clamp(1rem, 2.5vw, 1.65rem) 1.45rem; }
@@ -787,6 +793,7 @@ html:has(.quote-dialog[open]) { overflow: hidden; }
   .work-steps-production { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+  .building-guide-grid { grid-template-columns: 1fr; }
   .workshop-media { grid-template-columns: 1fr; gap: 1.4rem; }
   :root { --radius: 1.42rem; --panel-radius: 1.15rem; --header-height: 3.55rem; }
   html:not(.enhanced) .site-header { position: static; }
@@ -891,10 +898,17 @@ html:has(.quote-dialog[open]) { overflow: hidden; }
   h2 { font-size: clamp(1.5rem, 8vw, 1.8rem); overflow-wrap: anywhere; }
   .service-details article { grid-template-columns: minmax(0, 1fr) 3.75rem; }
   .service-details h2 { font-size: clamp(1.05rem, 5.8vw, 1.35rem); }
-  .site-header .brand-mark span { display: none; }
+  .site-header-inner { width: calc(100% - 1rem); gap: .3rem; }
   .trust-points { grid-template-columns: 1fr; }
   .work-steps-production li { grid-template-columns: minmax(0, 1fr); grid-template-areas: "art" "number" "title" "description"; grid-template-rows: auto auto auto 1fr; }
   .production-art { width: min(100%, 7.5rem); }
+}
+
+@media (max-width: 330px) {
+  .site-header-inner { width: calc(100% - .5rem); padding-inline: 0; }
+  .site-header .brand-mark img { display: none; }
+  .header-actions { gap: .3rem; }
+  .header-actions .button-call { padding-inline: .5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

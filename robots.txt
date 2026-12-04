@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://razilkik-ops.github.io/zheleznye-doma/sitemap.xml
